@@ -1,0 +1,10 @@
+/* timelapse.css: the timelapse page's own layout (linked after site.css). Kit tokens only. */
+
+/* A phone held sideways: the kit sets the photo beside the controls, as wide as lets the whole
+   frame show above the phone nav (site.css, .cols.is-main-side). The day photos are 16:9. */
+.timelapse-player { --main-ratio: 16 / 9; }
+
+/* The day bar is also a scrubber: press or drag along it to pick a day. A drag that starts on
+   the bar always scrubs; one that starts beside it in the row may still scroll the page. */
+.timelapse-player .pager-bar { touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.timelapse-player .meter-bar { cursor: pointer; touch-action: none; }

@@ -1,0 +1,20 @@
+/* entry.html: what the kit has no class for. Kit tokens and art pixels only. */
+
+/* the rarity label and the "seen 52×" readout: two things, so a little more air than a .row */
+.entry-facts { column-gap: calc(8 * var(--px)); }
+
+/* the best photo is never wider than 200 ap: from 700 to 899px (one column, 3px art pixels) a
+   full-width 4:3 photo would fill the first screen by itself. Phones and the photo column
+   from 900px are narrower than that already. (width: 100%, because a grid item with auto
+   margins shrinks to its content, and a pixel photo has none of its own) */
+.entry-photo {
+  width: 100%;
+  max-width: calc(200 * var(--px));
+  margin-inline: auto;
+}
+
+/* the visits tray: a visit on the same day as the one before it carries two names, its time
+   and its day (entry.js). The first slot of each page shows the day, every other one the time,
+   so a page never starts with a bare time; the tray re-pages with the width by itself */
+.entry-visits .slot-cell:first-child > .entry-time,
+.entry-visits .slot-cell:not(:first-child) > .entry-day { display: none; }

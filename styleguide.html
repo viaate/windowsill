@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>styleguide · windowsill</title>
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="only light">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Pixelify+Sans:wght@400..700&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="modulepreload" href="assets/js/core.js">
+  <link rel="modulepreload" href="assets/js/ui.js">
+  <link rel="modulepreload" href="assets/img/px/sprites.js">
+</head>
+
+<!--
+  styleguide.html: every part of the kit (assets/css/site.css + assets/js/ui.js), live.
+  Three folder tabs, so no tab is much more than two phone screens:
+    parts          the logbook built from the kit, then every part, a few at a time (9 pages)
+    sprites        every sprite (boxes drawn through their own 9-slice)
+    type + colour  the type sizes and every colour token
+  ?tab=sprites (or #sprites) opens a tab and &page=2 a page of it: handy for screenshots.
+-->
+<body data-page="styleguide">
+  <header data-chrome></header>
+
+  <main id="main" class="page">
+    <div class="title-row">
+      <h1 class="floating-title">styleguide</h1>
+      <span class="hud"><span data-sprite="snowy" data-label="snow"></span><span class="ol">-2°</span></span>
+    </div>
+    <section class="panel" id="did-not-load" hidden>
+      <div class="empty">
+        <img class="spr" src="assets/img/px/sleepy-bird.png" alt="" aria-hidden="true" width="32" height="28" style="--w: 32; --h: 28" loading="lazy" draggable="false" onerror="this.style.opacity = 0">
+        <div class="empty-text">
+          <p>this page did not load. try again soon.</p>
+          <a class="btn btn-secondary" href=""><span class="lbl">try again</span></a>
+        </div>
+      </div>
+    </section>
+    <div id="sg-book"></div>
+  </main>
+
+  <footer data-chrome></footer>
+
+  <script>
+    /* the page's scripts failed (one did not arrive, this browser cannot read them, or one
+       stopped while it ran): the "did not load" panel instead of a bare title. mountChrome()
+       removes the panel once the scripts have run. Safari says nothing when a script stops
+       while it runs, so the panel also shows if they still have not run 5 s after load (load
+       waits for the scripts to arrive). */
+    function wsDidNotLoad() {
+      var p = document.getElementById('did-not-load');
+      if (p) p.hidden = false;
+    }
+    addEventListener('error', wsDidNotLoad);
+    addEventListener('load', function () { setTimeout(wsDidNotLoad, 5000); });
+  </script>
+  <script nomodule>wsDidNotLoad();</script>
+  <script type="module" onerror="wsDidNotLoad()">
+    import { mountChrome, loadJSON, el, sprite, rootURL, fmtDate } from './assets/js/core.js';
+    import {
+      slot, slotGrid, rarityLabel, infoCard, openSheet, divider, button, toggleGroup, tabs,
+      seasonSwitch, meter, pips, hud, badge, badgeRow, chatLine, windowChat, photoFrame, emptyState,
+      pixelBars, toast, panel, pager, slotPager, weatherHud, regularSlot, liveBar, emptyFrame,
+      copyText, canShare, shareText, codeBlock, setSlotOut,
+    } from './assets/js/ui.js';
+    import { paintCanvas, nineSlice, loadSprite, drawText, textWidth, FONT, color, savePNG } from './assets/js/canvas.js';
+    import { liveText } from './assets/js/live.js';
+    import { GROUPS, SLICES, SPRITES } from './assets/img/px/sprites.js';
+
+    // the chrome first, before any await (docs/ui-kit.md §1); the nav's "♥ 24 today" and the
+    // HUD demos below read the same today.json
+    const chrome = mountChrome({ active: 'styleguide' });
+    const today = await loadJSON('today.json');
+    await chrome;
+    const visitors = Array.isArray(today?.visitors) ? today.visitors.length : 0;
+    const S = 'media/demo/s/';
+    const ago = (h) => new Date(Date.now() - h * 3600e3).toISOString();
+
+    /* ======================================================================
+       parts, page 1: the logbook, small (the showpiece, built from the kit)
+       ====================================================================== */
+    const BIRDS = [
+      { id: 'northern-cardinal', name: 'northern cardinal', sci: 'Cardinalis cardinalis', shape: 'cardinal', pic: 'northern-cardinal-md1', count: 52, last: 2 },
+      { id: 'blue-jay', name: 'blue jay', sci: 'Cyanocitta cristata', shape: 'jay', pic: 'blue-jay-ad1', count: 31, last: 5 },
+      { id: 'black-capped-chickadee', name: 'black-capped chickadee', sci: 'Poecile atricapillus', shape: 'chickadee', pic: 'black-capped-chickadee-ad1', count: 44, last: 1 },
+      { id: 'dark-eyed-junco', name: 'dark-eyed junco', sci: 'Junco hyemalis', shape: 'sparrow', pic: 'dark-eyed-junco-ad1', count: 27, last: 3 },
+      { id: 'tufted-titmouse', name: 'tufted titmouse', sci: 'Baeolophus bicolor', shape: 'chickadee', pic: 'tufted-titmouse-ad1', count: 18, last: 8 },
+      { id: 'downy-woodpecker', name: 'downy woodpecker', sci: 'Dryobates pubescens', shape: 'woodpecker', pic: 'downy-woodpecker-md1', count: 12, last: 30 },
+      { id: 'carolina-wren', name: 'carolina wren', sci: 'Thryothorus ludovicianus', shape: 'wren', pic: 'carolina-wren-ad1', count: 1, last: 0.2, isNew: true },
+      { id: 'american-robin', name: 'american robin', shape: 'thrush', tier: 'uncommon' },
+      { id: 'cedar-waxwing', name: 'cedar waxwing', shape: 'waxwing', tier: 'uncommon' },
+      { id: 'red-tailed-hawk', name: 'red-tailed hawk', shape: 'hawk', tier: 'rare' },
+      { id: 'barred-owl', name: 'barred owl', shape: 'owl', tier: 'legendary' },
+      { id: 'common-grackle', name: 'common grackle', shape: 'blackbird', tier: 'rare' },
+    ];
+    const CRITTERS = [
+      { id: 'eastern-gray-squirrel', name: 'eastern gray squirrel', sci: 'Sciurus carolinensis', shape: 'squirrel', pic: 'eastern-gray-squirrel-ad1', count: 23, last: 4 },
+      { id: 'raccoon', name: 'raccoon', sci: 'Procyon lotor', shape: 'raccoon', pic: 'raccoon-an1', count: 2, last: 50 },
+      { id: 'virginia-opossum', name: 'virginia opossum', sci: 'Didelphis virginiana', shape: 'opossum', pic: 'virginia-opossum-an1', count: 1, last: 70 },
+      { id: 'eastern-cottontail', name: 'eastern cottontail', shape: 'rabbit' },
+      { id: 'red-fox', name: 'red fox', shape: 'fox', tier: 'rare' },
+      { id: 'striped-skunk', name: 'striped skunk', shape: 'skunk' },
+    ];
+    const SECRETS = [
+      { id: 'evening-grosbeak', name: 'evening grosbeak', sci: 'Hesperiphona vespertina', shape: 'finch', pic: 'evening-grosbeak-ms1', count: 1, last: 20, found: true },
+      { hint: 'a big white owl that only comes south in some winters.' },
+      { hint: 'a pink-headed finch that wanders down from the north woods.' },
+      { hint: 'a tiny bird with a red crown, flicking its wings.' },
+    ];
+    const COUNTS = { winter: [9, 31], spring: [0, 38], summer: [0, 33], fall: [11, 36] };
+
+    function card(s) {
+      return () => infoCard({
+        name: s.name, sci: s.sci, tier: s.tier || 'common', seen: s.count, last: ago(s.last ?? 1),
+        photo: s.pic ? `${S}${s.pic}_show.jpg` : null, shape: s.shape, href: `entry.html?id=${s.id}`,
+      });
+    }
+
+    function logbookPage() {
+      const state = { tab: 'birds', season: 'winter', show: 'all' };
+      const cells = () => {
+        if (state.tab === 'secrets') {
+          return SECRETS.map((s) => (s.found
+            ? slot({ name: s.name, thumb: `${S}${s.pic}_thumb.jpg`, shape: s.shape, count: s.count, tag: 'secret!', tier: 'secret', href: `entry.html?id=${s.id}`, tip: card({ ...s, tier: 'secret' }) })
+            : slot({ mystery: true, tip: () => infoCard({ hint: s.hint }) })));
+        }
+        return (state.tab === 'birds' ? BIRDS : CRITTERS)
+          .filter((s) => state.show === 'all' || (state.show === 'seen') === !!s.pic)
+          .map((s) => (s.pic
+            ? slot({ name: s.name, thumb: `${S}${s.pic}_thumb.jpg`, shape: s.shape, count: s.count, isNew: s.isNew, href: `entry.html?id=${s.id}`, tip: card(s) })
+            : slot({ name: s.name, shape: s.shape, tip: () => infoCard({ name: s.name, tier: s.tier || 'common', meta: 'not spotted yet' }) })));
+      };
+      const meterBox = el('div');
+      const slots = el('div');
+      const draw = () => {
+        const [v, m] = COUNTS[state.season];
+        meterBox.replaceChildren(meter(v, m));
+        slots.replaceChildren(slotGrid(cells(), { label: `${state.season} ${state.tab}` }));
+      };
+      const folder = tabs([
+        { key: 'birds', label: 'birds' }, { key: 'critters', label: 'critters' }, { key: 'secrets', label: 'secrets' },
+      ], { selected: 'birds', label: 'logbook sections', onChange: (k) => { state.tab = k; draw(); } });
+      folder.classList.add('sg-bleed');   // a little wider on phones: it sits in the styleguide's tray
+      folder.querySelector('[role="tabpanel"]').append(el('div', { class: 'tray' },
+        el('div', { class: 'tray-head' },
+          seasonSwitch({ selected: 'winter', onChange: (s) => { state.season = s; draw(); } }),
+          meterBox,
+          toggleGroup([
+            { key: 'all', label: 'all' }, { key: 'seen', label: 'spotted' }, { key: 'unseen', label: 'not yet' },
+          ], { selected: 'all', label: 'show', onChange: (k) => { state.show = k; draw(); } })),
+        slots));
+      draw();
+      return el('section', { class: 'stack', 'aria-labelledby': 'sg-logbook' },
+        el('h2', { id: 'sg-logbook', class: 'sr-only' }, 'the logbook, small'),
+        badgeRow([
+          badge({ icon: 'winter', label: 'winter', progress: [9, 31] }),
+          badge({ icon: 'common', label: 'all commons', progress: [7, 12] }),
+          badge({ icon: 'uncommon', label: 'all uncommons', progress: [2, 9] }),
+          badge({ icon: 'rare', label: 'all rares', progress: [0, 6], locked: true }),
+          badge({ icon: 'legendary', label: 'all legendaries', progress: [0, 4], locked: true }),
+          badge({ icon: 'secret', label: 'found a secret', progress: [1, 1] }),
+        ], { label: 'winter badges' }),
+        folder);
+    }
+
+    /* ======================================================================
+       parts, page 2: tags + rarity, tooltip + sheet
+       ====================================================================== */
+    function tagsPage() {
+      // tags are never lined up in a list: each one hangs off a panel corner or under its slot.
+      // here: this panel's "today", a found secret's "secret!" (in the tier colour) and the
+      // regulars' name tags, each the sprite tinted with that regular's colour
+      const REGULARS = [
+        { id: 1, name: 'Pepper', color: '#A63A2C', pic: 'northern-cardinal-md1', shape: 'cardinal' },
+        { id: 2, name: 'Paprika', color: '#8C5A2E', pic: 'carolina-wren-ad1', shape: 'wren' },
+        { id: 3, name: 'Biscuit', color: '#5A6470', pic: 'eastern-gray-squirrel-ad1', shape: 'squirrel' },
+        { id: 4, name: 'Sunny', color: '#E8C872', pic: 'blue-jay-ad1', shape: 'jay' },
+      ];
+      const grosbeak = SECRETS[0];
+      const tags = panel({ title: 'tags + rarity', tag: 'today' },
+        el('div', { class: 'stack' },
+          el('div', { class: 'row' }, ['common', 'uncommon', 'rare', 'legendary', 'secret'].map((t) => rarityLabel(t))),
+          el('p', {}, 'tags hang off a corner or under a slot, one at a time.'),
+          el('div', { class: 'tray' }, slotGrid([
+            slot({ name: grosbeak.name, thumb: `${S}${grosbeak.pic}_thumb.jpg`, shape: grosbeak.shape, count: 1, tag: 'secret!', tier: 'secret', href: `entry.html?id=${grosbeak.id}` }),
+            ...REGULARS.map((r) => slot({
+              name: r.name, nameColor: r.color, thumb: `${S}${r.pic}_thumb.jpg`, shape: r.shape,
+              href: `regular.html?id=${r.id}`, label: `${r.name}, a regular`,
+            })),
+          ], { label: 'a found secret and the regulars' }))));
+      tags.querySelector('.tag').classList.add('is-new');   // it bobs once
+      const tips = panel({ title: 'tooltip + sheet' },
+        el('div', { class: 'stack' },
+          el('div', { class: 'tooltip is-pinned', role: 'note' }, infoCard({
+            name: 'northern cardinal', sci: 'Cardinalis cardinalis', tier: 'common', seen: 52, last: ago(2),
+            photo: `${S}northern-cardinal-md1_show.jpg`, shape: 'cardinal', href: 'entry.html?id=northern-cardinal',
+          })),
+          el('div', { class: 'row' },
+            button('open a sheet', { kind: 'secondary', onClick: (e) => openSheet(card(BIRDS[1])(), { title: 'blue jay', opener: e.currentTarget }) }),
+            button('show a toast', { kind: 'quiet', onClick: () => toast('link copied') }))));
+      return el('div', { class: 'cols' }, tags, tips);
+    }
+
+    /* ======================================================================
+       parts, page 3: buttons, toggles, season switch · meters, pips, hud, bars
+       ====================================================================== */
+    function buttonsPage() {
+      const buttons = panel({ title: 'buttons' },
+        el('div', { class: 'stack' },
+          el('div', { class: 'row' },
+            button('open entry', { href: 'entry.html?id=northern-cardinal', iconAfter: 'arrow-right' }),
+            button('share', { kind: 'secondary', icon: 'share' }),
+            button('see all', { kind: 'quiet', iconAfter: 'arrow-right' }),
+            button('not yet', { disabled: true }),
+            button('close', { kind: 'secondary', icon: 'cross', iconOnly: true })),
+          el('div', { class: 'row' },
+            button('pressed', { cls: 'is-pressed' }),
+            button('pressed', { kind: 'secondary', cls: 'is-pressed' })),
+          el('div', { class: 'row' },
+            toggleGroup([{ key: 'all', label: 'all' }, { key: 'seen', label: 'spotted' }, { key: 'unseen', label: 'not yet' }], { selected: 'all', label: 'show' }),
+            toggleGroup([{ key: '1', label: '1×' }, { key: '2', label: '2×' }, { key: '4', label: '4×' }], { selected: '2', label: 'speed' }),
+            toggleGroup([{ key: 'play', icon: 'play' }, { key: 'pause', icon: 'pause' }], { selected: 'play', label: 'playback' })),
+          seasonSwitch({ selected: 'fall' })));
+      const meters = panel({ title: 'meters, pips, hud' },
+        el('div', { class: 'stack' },
+          meter(9, 31),
+          el('div', { class: 'tray stack' }, meter(22, 97, { label: 'this winter' }), meter(3, 5, { segments: 5, text: '3 of 5 days' })),
+          el('div', { class: 'row' },
+            pips(['done', 'miss', 'done', 'now', 'todo', 'todo'], { label: 'windowdle: round 4 of 6' }),
+            pips(['done', 'done', 'now', 'todo', 'todo', 'todo', 'todo', 'todo'], { label: 'wrapped: story 3 of 8' })),
+          el('div', { class: 'row' },
+            hud(`${visitors} today`),
+            hud('-2°', { icon: 'snowy', iconLabel: 'snow' }),
+            hud('6:58 am', { icon: 'sun', iconLabel: 'sunrise', plate: true }),
+            hud('3 new', { icon: 'sparkle', small: true })),
+          pixelBars([0, 0, 0, 0, 0, 0, 0, 6, 9, 3, 2, 2, 3, 2, 3, 13, 9, 0, 0, 0, 0, 0, 0, 0], { label: 'cardinal visits by hour' })));
+      return el('div', { class: 'cols' }, buttons, meters);
+    }
+
+    /* ======================================================================
+       parts, page 4: pixel photo, window chat, empty states
+       ====================================================================== */
+    // the demo noon photo, or a test photo painted right here when it is missing
+    function paintTestPhoto() {
+      const c = document.createElement('canvas');
+      c.width = 640;
+      c.height = 480;
+      const g = c.getContext('2d');
+      ['#9fc3d9', '#b2cddc', '#c6d6dc', '#dcdcd2', '#f2dcc0'].forEach((col, i) => {
+        g.fillStyle = col;
+        g.fillRect(0, i * 96, 640, 96);
+      });
+      g.fillStyle = '#5a4632';
+      g.fillRect(300, 120, 18, 360);
+      g.fillStyle = '#c8392b';
+      g.beginPath();
+      g.ellipse(250, 200, 46, 34, -0.3, 0, Math.PI * 2);
+      g.fill();
+      g.beginPath();
+      g.arc(214, 170, 22, 0, Math.PI * 2);
+      g.fill();
+      g.fillStyle = '#f0a030';
+      g.beginPath();
+      g.moveTo(190, 170);
+      g.lineTo(172, 178);
+      g.lineTo(192, 184);
+      g.fill();
+      return c.toDataURL('image/jpeg', 0.9);
+    }
+    const loads = (src) => new Promise((ok) => {
+      const im = new Image();
+      im.onload = () => ok(true);
+      im.onerror = () => ok(false);
+      im.src = rootURL(src);
+    });
+    const noon = 'media/demo/noon/2026-12-02.jpg';
+    const photo = (await loads(noon)) ? noon : paintTestPhoto();
+
+    function photoPage() {
+      const left = el('div', { class: 'stack' },
+        el('h2', { class: 'sr-only' }, 'pixel photo'),
+        photoFrame({ src: photo, alt: 'the feeder at noon', ratio: '16 / 9', caption: 'updated 4 min ago', eager: true }),
+        windowChat([
+          chatLine({ time: ago(0.1), text: 'an american goldfinch stopped by' }),
+          chatLine({ time: ago(0.35), name: 'pepper', href: 'regular.html?id=1', text: 'the cardinal stopped by', heart: true }),
+          chatLine({ time: ago(0.4), text: 'a white-breasted nuthatch took one seed and left' }),
+          chatLine({ time: ago(0.6), text: 'two chickadees, one after the other' }),
+        ]));
+      const empties = panel({ title: 'empty states' },
+        el('div', { class: 'stack' },
+          emptyState('no visitors yet today.', { picture: 'empty-feeder', action: button('open the logbook', { href: 'logbook.html', kind: 'secondary' }) }),
+          divider(),
+          emptyState('nothing at the window overnight.', { picture: 'sleepy-bird' }),
+          divider(),
+          emptyState('no snow on the sill yet.', { picture: 'bare-sill' })));
+      return el('div', { class: 'cols' }, left, empties);
+    }
+
+    /* ======================================================================
+       parts, page 5: both navs, whatever the window size
+       ====================================================================== */
+    function navsPage() {
+      const bar = document.querySelector('.site-header .top-bar').cloneNode(true);
+      for (const n of bar.querySelectorAll('[id]')) n.removeAttribute('id');
+      for (const n of bar.querySelectorAll('[aria-controls]')) n.removeAttribute('aria-controls');
+      bar.querySelector('nav')?.setAttribute('aria-label', 'desktop nav (copy)');
+      const phone = document.querySelector('.phone-nav').cloneNode(true);
+      phone.classList.add('is-static');
+      phone.setAttribute('aria-label', 'phone nav (copy)');
+      // show the "you are here" look on the copies' first key
+      bar.querySelector('.top-tab')?.classList.add('is-active');
+      phone.querySelector('.phone-tab')?.classList.add('is-active');
+      return el('section', { class: 'stack', 'aria-labelledby': 'sg-navs' },
+        el('h2', { id: 'sg-navs' }, 'navs'),
+        el('p', { class: 't1' }, 'desktop (1100px and up): the pages as a hotbar'),
+        bar,
+        el('p', { class: 't1' }, 'phone (under 1100px)'),
+        phone);
+    }
+
+    /* ======================================================================
+       parts, page 6: slot pager, long name tags, a photo that changes (setSrc), weather hud
+       ====================================================================== */
+    const noonDays = ((await loadJSON('noon/index.json'))?.days ?? []).filter((d) => d.photo || d.thumb);
+
+    function changesPage() {
+      // every slot of the small logbook in one tray: pages of two whole rows, whatever the width
+      const cells = [...BIRDS, ...CRITTERS].map((s) => (s.pic
+        ? slot({ name: s.name, thumb: `${S}${s.pic}_thumb.jpg`, shape: s.shape, count: s.count, isNew: s.isNew, href: `entry.html?id=${s.id}`, tip: card(s) })
+        : slot({ name: s.name, shape: s.shape, tip: () => infoCard({ name: s.name, tier: s.tier || 'common', meta: 'not spotted yet' }) })));
+      const slots = panel({ title: 'slot pager' },
+        el('div', { class: 'tray' }, slotPager(cells, { rows: 2, label: 'slot pages', gridLabel: 'birds and critters' })));
+
+      // a long name tag stops half a gap past its slot and ends in "…": two never overlap
+      const names = panel({ title: 'long names' },
+        el('div', { class: 'tray' }, slotGrid([
+          ['Butterscotch', '#E3C46B', 'american-goldfinch-ad1', 'finch'],
+          ['Wigglesworth', '#3D6A9E', 'blue-jay-ad1', 'jay'],
+          ['Bo', '#5A6470', 'eastern-gray-squirrel-ad1', 'squirrel'],
+        ].map(([name, color, pic, shape], i) => slot({
+          name, nameColor: color, thumb: `${S}${pic}_thumb.jpg`, shape,
+          href: `regular.html?id=${i + 5}`, label: `${name}, a regular`,
+        })), { label: 'regulars with long names' })));
+
+      // a small timelapse: one frame, a new picture per step (thumbs while playing)
+      const player = el('section', { class: 'stack', 'aria-labelledby': 'sg-setsrc' },
+        el('h2', { id: 'sg-setsrc', class: 'sr-only' }, 'a photo that changes'));
+      const n = noonDays.length;
+      if (n) {
+        let at = n - 1;
+        let run = 0;   // each press of play starts a new run; pause ends it
+        const said = (d) => `the window at noon, ${fmtDate(d.date)}`;
+        const frame = photoFrame({
+          src: noonDays[at].photo ?? noonDays[at].thumb, alt: said(noonDays[at]), ratio: '16 / 9',
+          caption: fmtDate(noonDays[at].date, { weekday: false }), eager: true,
+        });
+        const count = el('span', { class: 'pager-count' });
+        const prev = button('previous day', { kind: 'secondary', icon: 'arrow-left', iconOnly: true, onClick: () => show(at - 1) });
+        const next = button('next day', { kind: 'secondary', icon: 'arrow-right', iconOnly: true, onClick: () => show(at + 1) });
+        const show = (i, { thumb = false } = {}) => {
+          at = Math.max(0, Math.min(n - 1, i));
+          const d = noonDays[at];
+          count.textContent = `${at + 1} / ${n}`;
+          prev.disabled = at === 0;
+          next.disabled = at === n - 1;
+          const src = thumb ? d.thumb ?? d.photo : d.photo ?? d.thumb;
+          return frame.setSrc(src, { alt: said(d), caption: fmtDate(d.date, { weekday: false }) });
+        };
+        const keys = toggleGroup([{ key: 'play', icon: 'play' }, { key: 'pause', icon: 'pause' }], {
+          selected: 'pause',
+          label: 'playback',
+          onChange: async (k) => {
+            const mine = ++run;
+            if (k !== 'play') return;
+            if (at === n - 1) await show(0, { thumb: true });
+            while (mine === run && at < n - 1) {
+              const t = performance.now();
+              await show(at + 1, { thumb: true });
+              await new Promise((ok) => setTimeout(ok, Math.max(0, 250 - (performance.now() - t))));
+            }
+            if (mine !== run) {
+              if (run === mine + 1) show(at);   // paused: the day's full photo
+              return;
+            }
+            keys.querySelector('[data-key="pause"]').click();   // stopped at the newest day
+            show(at);
+          },
+        });
+        show(at);
+        // the steps sit in a pager bar: an arrow goes away at its end and nothing jumps
+        player.append(frame, el('div', { class: 'row' }, keys, el('div', { class: 'pager-bar' }, prev, count, next)));
+      }
+
+      // the weather as a HUD readout: one per sprite of weatherHud()'s table
+      const weather = panel({ title: 'weather hud' },
+        el('div', { class: 'row' },
+          weatherHud({ temp_f: 52.4, code: 0, text: 'Clear sky' }),
+          weatherHud({ temp_f: 21.2, code: 1, text: 'Mainly clear' }, { isDay: false }),
+          weatherHud({ temp_f: 36.9, code: 2, text: 'Partly cloudy' }),
+          weatherHud({ temp_f: 39.6, code: 45, text: 'Fog' }),
+          weatherHud({ temp_f: 44.1, code: 61, text: 'Slight rain' }),
+          weatherHud({ temp_f: 28.2, code: 71, text: 'Light snow' })));
+      return el('div', { class: 'cols' }, el('div', { class: 'stack' }, slots, names), el('div', { class: 'stack' }, player, weather));
+    }
+
+    /* ======================================================================
+       parts, page 7: named slots, plain slots, short big counts · pairs, a tier corner tag,
+       big pips, a point in a HUD number
+       ====================================================================== */
+    function morePage() {
+      const named = panel({ title: 'named slots' },
+        el('div', { class: 'stack' },
+          el('p', {}, 'name tags get wider cells. a long one hangs from its slot and runs right.'),
+          el('div', { class: 'tray' }, slotGrid([
+            { id: 5, name: 'Butterscotch', color: '#E3C46B', visits: 7, cover: { thumb: `${S}american-goldfinch-ad1_thumb.jpg` } },
+            { id: 6, name: 'Wigglesworth', color: '#3D6A9E', visits: 12, cover: { thumb: `${S}blue-jay-ad1_thumb.jpg` } },
+            { id: 7, name: 'Bo', color: '#5A6470', visits: 24, cover: { thumb: `${S}eastern-gray-squirrel-ad1_thumb.jpg` } },
+          ].map((r) => regularSlot(r)), { label: 'regulars', named: true })),
+          el('p', {}, 'nothing to open: a plain picture. big counts get short.'),
+          el('div', { class: 'tray' }, slotGrid([
+            slot({ name: 'dec 2', seen: true, shape: 'cardinal', label: 'dec 2, 8:14 am, no photo' }),
+            slot({ name: 'dark-eyed junco', thumb: `${S}dark-eyed-junco-ad1_thumb.jpg`, shape: 'sparrow', count: 12345 }),
+            slot({ name: 'eastern gray squirrel', thumb: `${S}eastern-gray-squirrel-ad2_thumb.jpg`, shape: 'squirrel', count: 1234567 }),
+          ], { label: 'plain slots' }))));
+      const season = (s, icon) => sprite(icon, { label: s });
+      const pairs = panel({ title: 'pairs', tag: { text: 'secret!', tier: 'secret' } },
+        el('div', { class: 'stack' },
+          el('dl', { class: 'pairs', 'aria-label': 'rarity by season' },
+            el('dt', {}, rarityLabel('common')), el('dd', {}, season('winter', 'snowflake'), season('fall', 'leaf')),
+            el('dt', {}, rarityLabel('uncommon')), el('dd', {}, season('spring', 'flower')),
+            el('dt', {}, rarityLabel('secret', { label: 'not expected' })), el('dd', {}, season('summer', 'sun'))),
+          divider(),
+          el('div', { class: 'pairs-box' }, el('dl', { class: 'pairs is-rarity' },
+            el('dt', {}, rarityLabel('rare')), el('dd', {}, 'a few times a season.'),
+            el('dt', {}, rarityLabel('legendary')), el('dd', {}, 'a lucky day.'))),
+          divider(),
+          pips(Array.from({ length: 31 }, (_, d) => (d === 2 ? 'now' : [0, 1, 5, 9, 14, 20].includes(d) ? 'done' : 'todo')),
+            { label: 'december: 7 days with a visit', big: true }),
+          el('div', { class: 'row' },
+            hud('1.4 in', { icon: 'snowflake', iconLabel: 'snow on the sill' }),
+            hud('2.5 in', { icon: 'snowflake', iconLabel: 'snow on the sill', plate: true }))));
+      return el('div', { class: 'cols' }, named, pairs);
+    }
+
+    /* ======================================================================
+       parts, page 8: the live view (live.js) as the home page shows it: its picture with the
+       line under it (liveBar), the window while it isn't playing (today's picture in the same
+       room: with no noon photo, an emptyFrame; the line empty until the live view answers, and
+       whenever it doesn't), and the line in the other states (liveText)
+       ====================================================================== */
+    function livePage() {
+      const frame = photoFrame({
+        src: 'media/demo/live/01.jpg', alt: 'the window, live view', ratio: '16 / 9', caption: 'live', open: false, eager: true,
+      });
+      // pause / watch live: one button node whose label changes, so the focus stays on it
+      const bar = liveBar('');
+      let playing = true;
+      const say = () => {
+        const t = liveText('live', playing ? 'playing' : 'stopped');
+        frame.setCaption(playing ? 'live' : 'paused');
+        bar.set(t.text, { action: { label: t.button, onClick: () => { playing = !playing; say(); } } });
+      };
+      say();
+      // laid out like the home page's window: the picture, then its line
+      const player = el('section', { 'aria-labelledby': 'sg-live' },
+        el('h2', { id: 'sg-live', class: 'sr-only' }, 'the live view'), frame, bar);
+      // not playing: today's picture in the live picture's room, from the first paint, so the
+      // page never moves
+      const resting = el('section', { 'aria-labelledby': 'sg-live-rest' },
+        el('h2', { id: 'sg-live-rest', class: 'sr-only' }, 'the live view, taking a break'),
+        emptyFrame('no noon photo yet.', { picture: 'bare-sill', ratio: '16 / 9' }),
+        liveBar(liveText('paused').text));
+      const night = Date.parse('2026-12-03T22:00:00-06:00');   // "back at" needs a back time within 24 h
+      const lines = [
+        liveText('paused'),
+        liveText('asleep', 'playing', '2026-12-04T07:21:00-06:00', night),
+        liveText('off'),
+        liveText('busy'),
+      ];
+      const states = panel({ title: 'live bar' },
+        el('div', { class: 'stack' }, lines.flatMap((t, i) => [i ? divider() : null, liveBar(t.text)])));
+      return el('div', { class: 'cols' }, el('div', { class: 'stack is-loose' }, player, resting), states);
+    }
+
+    /* ======================================================================
+       parts, page 9: for the extras. Copy and share (a toast; a blocked clipboard opens a
+       sheet to copy by hand), a code block, out slots (a wrong pick) and a picture drawn
+       with canvas.js (1 canvas pixel = 1 art pixel; its words are said too)
+       ====================================================================== */
+    function extrasPage() {
+      const line = 'pixel peep #12 - 3/6 - streak 5';
+      const copying = panel({ title: 'copy, share, code' },
+        el('div', { class: 'stack' },
+          el('p', {}, 'a copy says so with a toast. where the browser will not copy, a sheet shows the words to copy by hand.'),
+          el('div', { class: 'row' },
+            button('copy', { kind: 'secondary', icon: 'copy', onClick: () => copyText(line) }),
+            // "share" only where the phone has a share sheet (elsewhere it would only copy)
+            canShare() ? button('share', { kind: 'secondary', icon: 'share', onClick: () => shareText(line) }) : null),
+          codeBlock("import { codeBlock } from './assets/js/ui.js';\nmain.append(codeBlock(snippet, { label: 'window-sky.js' }));", { label: 'a code block' })));
+      const PICKS = [
+        ['eastern bluebird', 'thrush'], ['cedar waxwing', 'waxwing'], ['american robin', 'thrush'], ['northern cardinal', 'cardinal'],
+        ['european starling', 'blackbird'], ['blue jay', 'jay'], ['brown thrasher', 'thrush'], ['northern mockingbird', 'thrush'],
+      ];
+      const OUT = new Set(['cedar waxwing', 'blue jay']);
+      const picks = panel({ title: 'out slots' },
+        el('div', { class: 'stack' },
+          el('p', {}, 'a wrong pick goes out: faded, crossed, and skipped by tab. pressing it does nothing.'),
+          el('div', { class: 'tray' }, slotGrid(PICKS.map(([name, shape]) => slot({
+            name, shape, seen: false, label: name, out: OUT.has(name),
+            onClick: (e) => { setSlotOut(e.currentTarget); toast('not it'); },
+          })), { label: 'who is it?' }))));
+      // a small picture: the tray box, outlined words, a heart and a line of pixelify
+      const art = el('canvas', { role: 'img', 'aria-label': 'no. 12, drawn on a canvas' });
+      paintCanvas(art, 104, 36, async (ctx, { w, h }) => {
+        const [tray, heartArt] = await Promise.all([loadSprite('tray'), loadSprite('heart')]);
+        nineSlice(ctx, tray, [3, 3, 3, 3], 0, 0, w, h);
+        const end = 6 + drawText(ctx, 'no. 12', 6, 6, { outline: true, drop: true });
+        ctx.drawImage(heartArt, end + 4, 8);
+        const words = 'drawn on a canvas';
+        drawText(ctx, words, Math.floor((w - textWidth(words, FONT.pix)) / 2), 23, { font: FONT.pix, color: color('ink-deep') });
+      });
+      const drawing = panel({ title: 'canvas.js' },
+        el('div', { class: 'stack' },
+          el('p', {}, 'one canvas pixel is one art pixel. words drawn in it are said too.'),
+          art,
+          el('div', { class: 'row' }, button('save png', {
+            kind: 'secondary', icon: 'download',
+            onClick: async () => { if (await savePNG(art, 'windowsill-styleguide.png')) toast('saved'); },
+          }))));
+      return el('div', { class: 'cols' }, copying, el('div', { class: 'stack is-loose' }, picks, drawing));
+    }
+
+    /* ======================================================================
+       sprites: every sprite, by group (assets/img/px/sprites.js). Boxes are drawn through
+       their own 9-slice at a demo size; tiles (dots, the signpost pole) as a short run.
+       ====================================================================== */
+    const TILES = { 'dot-cream': [12, 1, 'repeat-x'], 'dot-tan': [12, 1, 'repeat-x'], post: [4, 10, 'repeat-y'] };
+    const ON_CREAM = new Set(['tray', 'btn-disabled']);   // tan boxes: shown on a cream slot
+
+    function boxDemo(name) {
+      const [t, r, b, l] = SLICES[name];
+      const [w, h] = SPRITES[name];
+      const px = (n) => `calc(${n} * var(--px))`;
+      const box = el('span', {
+        class: 'box-demo-box',
+        style: {
+          width: px(r + l === 0 ? w : 24),   // a box that only stretches one way keeps its other size
+          height: px(t + b === 0 ? h : 14),
+          borderImage: `url(assets/img/px/${name}.png) ${t} ${r} ${b} ${l} fill / ${px(t)} ${px(r)} ${px(b)} ${px(l)} / 0 stretch`,
+        },
+      });
+      return el('figure', { class: 'box-demo' },
+        ON_CREAM.has(name) ? el('span', { class: 'swatch' }, box) : box,
+        el('figcaption', { class: 't1' }, name));
+    }
+
+    function spriteDemo(name) {
+      if (SLICES[name]) return boxDemo(name);
+      const tile = TILES[name];
+      const art = tile
+        ? el('span', {
+          class: 'box-demo-box',
+          style: {
+            width: `calc(${tile[0]} * var(--px))`,
+            height: `calc(${tile[1]} * var(--px))`,
+            background: `url(assets/img/px/${name}.png) 0 0 / calc(${SPRITES[name][0]} * var(--px)) calc(${SPRITES[name][1]} * var(--px)) ${tile[2]}`,
+          },
+        })
+        : sprite(name);
+      return el('figure', { class: 'stack is-tight is-center' }, art, el('figcaption', { class: 't1' }, name));
+    }
+
+    function spritesView() {
+      const PAGES = [['boxes'], ['tags', 'parts', 'pointers', 'gems'], ['icons16', 'icons12', 'badges'], ['pictures', 'world']];
+      return PAGES.map((groups) => el('div', { class: 'stack' }, groups.map((group, i) => [
+        i ? divider() : null,
+        el('h2', {}, group),
+        el('div', {
+          class: 'row', style: { alignItems: 'flex-end', overflow: group === 'world' ? 'hidden' : null },
+        }, GROUPS[group].map(spriteDemo)),
+      ])));
+    }
+
+    /* ======================================================================
+       type + colour: the type sizes, then every colour token (SPEC §8.2) as a swatch
+       ====================================================================== */
+    const TOKENS = ['sky', 'cream', 'cream-hi', 'tan', 'tan-dk', 'ink', 'ink-soft', 'ink-deep', 'teal', 'green',
+      'amber', 'heart', 'water', 'wood', 'olive', 'moss', 'navy', 'sil',
+      'r-common', 'r-uncommon', 'r-rare', 'r-legendary', 'r-secret'];
+
+    function typeView() {
+      const css = getComputedStyle(document.documentElement);
+      const type = panel({ title: 'type' },
+        el('div', { class: 'stack' },
+          el('p', { class: 't4', style: { overflowWrap: 'anywhere' } }, 'windowsill'),
+          el('p', { class: 't3' }, 'the logbook'),
+          el('p', { class: 't2' }, '9 / 31 spotted · open entry'),
+          el('p', { class: 't1' }, 'northern cardinal · updated 4 min ago'),
+          el('p', {}, 'body text is pixelify sans at one size. two short sentences at most.'),
+          divider(),
+          el('pre', {}, el('code', {}, "import { slot } from './assets/js/ui.js';"))));
+      const colours = el('section', { class: 'stack', 'aria-labelledby': 'sg-colour' },
+        el('h2', { id: 'sg-colour' }, 'colour'),
+        el('ul', { class: 'swatches' }, TOKENS.map((name) => el('li', { class: 'swatch' },
+          el('span', { class: 'swatch-colour', style: { background: `var(--${name})` } }),
+          el('span', { class: 'lbl' }, name),
+          el('span', { class: 'lbl' }, css.getPropertyValue(`--${name}`).trim().toLowerCase())))));
+      return [el('div', { class: 'cols' }, type, colours)];
+    }
+
+    /* ======================================================================
+       the folder: three tabs on a frame, each tab a pager in the tray
+       ====================================================================== */
+    const params = new URLSearchParams(location.search);
+    const KEYS = ['parts', 'sprites', 'type'];
+    const asked = params.get('tab') || location.hash.slice(1);
+    let open = KEYS.includes(asked) ? asked : 'parts';
+
+    // ?tab=…&page=… in the address bar, so a reload (or a screenshot) opens the same place
+    function remember(key, page) {
+      const url = new URL(location.href);
+      url.searchParams.set('tab', key);
+      if (page > 0) url.searchParams.set('page', page + 1);
+      else url.searchParams.delete('page');
+      url.hash = '';
+      history.replaceState(null, '', url);
+    }
+    const views = {
+      parts: [logbookPage(), tagsPage(), buttonsPage(), photoPage(), navsPage(), changesPage(), morePage(), livePage(), extrasPage()],
+      sprites: spritesView(),
+      type: typeView(),
+    };
+    const pagers = Object.fromEntries(Object.entries(views).map(([key, pages]) => [key, pager(pages, {
+      label: `${key} pages`, top: true, onChange: (i) => remember(key, i),
+    })]));
+    // "type + colour" is too long for a phone's tab row: there it says "type"
+    const book = tabs([
+      { key: 'parts', label: 'parts' }, { key: 'sprites', label: 'sprites' },
+      { key: 'type', label: ['type', el('span', { class: 'wide-only' }, ' + colour')] },
+    ], {
+      selected: open,
+      label: 'styleguide sections',
+      onChange: (key) => {
+        open = key;
+        tray.replaceChildren(pagers[key]);
+        remember(key, pagers[key].page());
+      },
+    });
+    const tray = el('div', { class: 'tray' }, pagers[open]);
+    book.querySelector('[role="tabpanel"]').append(tray);
+    document.getElementById('sg-book').append(book);
+    pagers[open].goTo((parseInt(params.get('page'), 10) || 1) - 1, { quiet: true });
+  </script>
+</body>
+</html>

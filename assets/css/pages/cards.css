@@ -1,0 +1,218 @@
+/* ==========================================================================
+   cards.html (window cards): layout only. Every look (panels, trays, slots, buttons, the
+   pager, type, colours) is the kit's site.css; the cards and the packet are pictures drawn
+   on canvases (pages/cards-draw.js, through canvas.js). Kit tokens and art pixels (--px)
+   only: nothing here rounds, shades, scales or turns anything.
+   ========================================================================== */
+
+.cards-page, .cards-sheet {
+  --cards-w: 125;            /* a card, in art pixels (cards-draw.js CARD_W x CARD_H) */
+  --cards-h: 175;
+  --cards-peek: 12;          /* how much of each card behind the front one shows */
+  --cards-drop: 3;           /* and how much lower it sits (cards.js DROP) */
+  --cards-stage-w: calc(var(--cards-w) + 2 * var(--cards-peek));
+  --cards-stage-h: calc(var(--cards-h) + 2 * var(--cards-drop));
+  /* a kit button's height (site.css .btn: 5 + 7 ap round a line of capitals, 44px at least) */
+  --cards-btn-h: max(44px, calc(12 * var(--px) + var(--cap2)));
+}
+/* a 320 px phone: the fan still fits its panel, with room for the focus ring */
+@media (max-width: 359px) { .cards-page { --cards-peek: 5; } }
+
+/* today's pack, then the binder. Side by side only where the pack's column holds its whole
+   stage (and the binder its three pockets a row): pack | binder. cards.js picks .has-binder
+   when it draws the page (and at a new day), never in between: a first binder that comes while
+   the page is open goes under the pack, full width, so nothing on the screen jumps. */
+.cards-cols { display: grid; gap: var(--gap); align-items: start; min-width: 0; }
+@media (min-width: 960px) {
+  .cards-cols.has-binder {
+    grid-template-columns: minmax(calc((var(--cards-stage-w) + 20) * var(--px)), 1fr) minmax(0, 1fr);
+  }
+}
+
+/* ---- a card: three canvases (front, field notes, face down) in one real button ------------ */
+.cards-holder {
+  position: relative;
+  flex: none;
+  width: calc(var(--cards-w) * var(--px));
+  height: calc(var(--cards-h) * var(--px));
+}
+.cards-card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  width: calc(var(--cards-w) * var(--px));
+  height: calc(var(--cards-h) * var(--px));
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.cards-art {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  width: calc(var(--cards-w) * var(--px));
+  height: calc(var(--cards-h) * var(--px));
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+/* the kit's slot feel: up 1 ap under the pointer, down 1 ap when pressed */
+@media (hover: hover) { .cards-card:hover > .cards-art { top: calc(-1 * var(--px)); } }
+.cards-card:active > .cards-art { top: var(--px); }
+
+/* ---- today's pack ------------------------------------------------------------------------- */
+/* the kit's title + controls row. Its end holds the day and, over it while the pack is closed or
+   opening, "open" (then "skip"): always a button tall and as wide as the wider of the two, so
+   nothing moves (or wraps) when the day comes back */
+.cards-pack .panel-head { margin-bottom: calc(2 * var(--px)); }
+.cards-head-end { display: grid; justify-items: end; align-items: center; min-height: var(--cards-btn-h); }
+.cards-head-end > * { grid-area: 1 / 1; }
+.cards-day { margin: 0; }
+.cards-day.is-under { visibility: hidden; }
+/* the line under the heading: what a pack is, then what came out of it. Two lines kept, so
+   the stage does not move when one line becomes another */
+.cards-note { margin: 0; min-height: calc(2 * var(--body-lh)); }
+/* a sentence (cards.js sentences()): kept whole on a line of its own where the words wrap, and
+   as two even lines where it is longer than a line */
+.cards-line { display: inline-block; text-wrap: balance; }
+/* nothing is cut off here: the focus ring and the hop of the best card need the room */
+.cards-stage {
+  position: relative;
+  width: calc(var(--cards-stage-w) * var(--px));
+  height: calc(var(--cards-stage-h) * var(--px));
+  margin: calc(5 * var(--px)) auto calc(4 * var(--px));
+}
+.cards-packet, .cards-strip {
+  position: absolute;
+  left: calc((var(--cards-stage-w) - 131) / 2 * var(--px));
+  top: calc(15 * var(--px));        /* (stage height - 150) / 2: cards.js PACK_Y */
+  pointer-events: none;
+}
+.cards-packet { z-index: 20; width: calc(131 * var(--px)); height: calc(150 * var(--px)); }
+.cards-packet > canvas { position: absolute; left: 0; top: 0; display: block; }
+.cards-strip { z-index: 21; }
+/* the closed packet opens like its button (a press on it is a press of "open the pack") */
+.cards-packet.is-ready { pointer-events: auto; cursor: pointer; touch-action: manipulation; }
+@media (hover: hover) { .cards-packet.is-ready:hover > canvas { top: calc(-1 * var(--px)); } }
+.cards-packet.is-ready:active > canvas { top: var(--px); }
+/* an empty week: only the packet, so the stage is only as tall as the packet */
+.cards-stage.is-packet { height: calc(150 * var(--px)); }
+.cards-stage.is-packet > .cards-packet { top: 0; }
+.cards-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: calc(3 * var(--px)) calc(6 * var(--px));
+  min-height: 44px;
+}
+.cards-controls:empty { min-height: 0; }      /* a closed pack: its button is in the title row */
+.cards-more { margin: 0; text-align: center; }
+
+/* the kit's pager over the cards: only its bar (arrow, "2 / 3", arrow) shows; the cards it
+   turns are on the stage */
+.cards-blank { display: none; }
+
+/* no binder (an empty week, a first pack): from 900px the packet sits beside its words, so the
+   page has no empty column. The words sit in the middle of the stage's height; a pack's row of
+   controls (the pager and "save png", once open) hangs under them in the lower half, so the words
+   never move when it comes. An empty week's words and line sit in the middle together. */
+@media (min-width: 900px) {
+  .cards-cols:not(.has-binder) > .cards-pack {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    grid-template-rows: 1fr auto 1fr;
+    column-gap: calc(12 * var(--px));
+  }
+  .cards-cols:not(.has-binder) > .cards-pack.is-empty { grid-template-rows: 1fr auto auto 1fr; }
+  .cards-cols:not(.has-binder) > .cards-pack > .cards-stage { grid-column: 1; grid-row: 1 / -1; margin: calc(2 * var(--px)) 0; }
+  .cards-cols:not(.has-binder) > .cards-pack > .cards-words { grid-column: 2; grid-row: 2; max-width: calc(200 * var(--px)); }
+  .cards-cols:not(.has-binder) > .cards-pack > .cards-controls {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: start;
+    justify-content: flex-start;
+    margin-top: calc(4 * var(--px));
+  }
+  .cards-cols:not(.has-binder) .cards-more { text-align: left; }
+}
+
+/* ---- the binder: a tray of kit slots, three pockets a row, nine to a page (a binder with a
+   regular's pocket is the kit's named grid: its name tag needs the wider cells). A first binder
+   under a wide pack (from 960px, no .has-binder) is the kit's own grid: as many a row as fit -- */
+.cards-binder { min-width: 0; }
+@media (max-width: 959px) {
+  .cards-pages .slot-grid:not(.is-named) { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: calc(2 * var(--px)); }
+}
+.cards-cols.has-binder .cards-pages .slot-grid:not(.is-named) { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: calc(2 * var(--px)); }
+/* every name keeps two lines of room, so the rows stay level from page to page */
+.cards-pages .slot-name { min-height: calc(2 * var(--lh1)); }
+/* the gem of the pocket's best card, on its top-left corner (the count is on the other) */
+.cards-gem {
+  position: absolute;
+  left: calc(-3 * var(--px));
+  top: calc(-3 * var(--px));
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ---- one pocket in a sheet: the card, then its buttons (beside it where the screen is wide
+   or short), all on the sheet's left edge as in every kit sheet ------------------------------- */
+.cards-pocket { align-items: stretch; }      /* an info card: its own column, as wide as the sheet */
+.cards-sheet { display: grid; justify-items: start; gap: calc(4 * var(--px)); }
+.cards-sheet-side { display: flex; flex-direction: column; align-items: flex-start; gap: calc(4 * var(--px)); min-width: 0; }
+.cards-sheet-actions { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: calc(3 * var(--px)) calc(4 * var(--px)); }
+dialog.sheet.cards-sheet-dialog { max-width: min(760px, calc(100% - 2 * var(--gutter))); }
+/* a focused control the body scrolls to keeps the room for its ring */
+.cards-sheet-dialog .sheet-body { scroll-padding-block: calc(3 * var(--px)); }
+@media (min-width: 700px), (orientation: landscape) and (max-height: 540px) {
+  .cards-sheet { grid-template-columns: max-content minmax(0, 1fr); align-items: start; }
+}
+/* a phone held sideways: the pager and the two icon keys (cards.js) in one row beside the card
+   (a little more room between the two groups), held where they are while the card scrolls */
+@media (orientation: landscape) and (max-height: 540px) {
+  .cards-sheet-side {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: calc(6 * var(--px));
+    position: sticky;
+    top: calc(3 * var(--px));
+  }
+}
+
+/* ---- ?gift=<id>: one card, or "card not found" -------------------------------------------- */
+.cards-gift {
+  align-self: center;
+  width: 100%;
+  max-width: calc(190 * var(--px));
+  display: grid;
+  justify-items: center;
+  gap: calc(4 * var(--px));
+}
+.cards-gift > h2, .cards-gift > p { margin: 0; text-align: center; }
+.cards-gift .empty-text > h2 { margin: 0; }
+
+/* ---- ?dev=1 (review only): every kind of card, as many side by side as the window holds --- */
+.cards-dev > h2 + p { margin-bottom: calc(4 * var(--px)); }
+.cards-dev-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(6 * var(--px)) calc(5 * var(--px));
+}
+.cards-dev-list > li { display: grid; gap: calc(2 * var(--px)); width: calc(var(--cards-w) * var(--px)); }
+.cards-caption { margin: 0; font: var(--t1) / var(--lh1) var(--jersey); color: var(--ink); }
+
+/* ---- ?export=<id> (review only): the 750 x 1050 png and nothing else, at 1:1 -------------- */
+html.cards-export-page, html.cards-export-page body { margin: 0; padding: 0; min-height: 0; }
+.cards-export { display: block; width: 750px; height: 1050px; max-width: none; image-rendering: pixelated; }
+
+/* a block drawn again whose control went gives the focus to its title: not a control, no
+   ring (as the kit does for a sheet's title) */
+.cards-pack h2:focus, .cards-binder h2:focus { outline: none; }
