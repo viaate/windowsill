@@ -1,0 +1,243 @@
+{
+  "generated": "2026-12-02T15:42:00-06:00",
+  "demo": true,
+  "season": "2026-27",
+  "units": "in",
+  "stake": {"configured": true},
+  "first_snow": "2026-11-25",
+  "days": [
+    {
+      "date": "2026-11-11",
+      "predicted_pct": 0,
+      "snow_fell": false,
+      "new_snow_in": 0.0,
+      "depth_in": 0.0,
+      "snow_day": null,
+      "weather_snowfall_in": 0.0,
+      "photo": null
+    },
+    {
+      "date": "2026-11-12",
+      "predicted_pct": 8,
+      "snow_fell": false,
+      "new_snow_in": 0.0,
+      "depth_in": 0.0,
+      "snow_day": null,
+      "weather_snowfall_in": 0.0,
+      "photo": null
+    },
+    {
+      "date": "2026-11-13",
+      "predicted_pct": 4,
+      "snow_fell": false,
+      "new_snow_in": 0.0,
+      "depth_in": 0.0,
+      "snow_day": null,
+      "weather_snowfall_in": 0.0,
+      "photo": null
+    },
+    {
+      "date": "2026-11-14",
+      "predicted_pct": 5,
+      "snow_fell": false,
+      "new_snow_in": 0.0,
+      "depth_in": 0.0,
+      "snow_day": null,
+      "weather_snowfall_in": 0.0,
+      "photo": null
+    },
+    {
+      "date": "2026-11-15",
+      "predicted_pct": 4,
+      "snow_fell": false,
+      "new_snow_in": 0.0,
+      "depth_in": 0.0,
+      "snow_day": null,
+      "weather_snowfall_in": 0.0,
+      "photo": null
+    },
+    {
+      "date": "2026-11-16",
+      "predicted_pct": 55,
+      "snow_fell": false,
+      "new_snow_in": 0.0,
+      "depth_in": 0.0,
+      "snow_day": null,
+      "weather_snowfall_in": 0.0,
+      "photo": null
+    },
+    {
+      "date": "2026-11-17",
+      "predicted_pct": null,
+      "snow_fell": false,
+      "new_snow_in": 0.0,
+      "depth_in": 0.0,
+      "snow_day": null,
+      "weather_snowfall_in": 0.0,
+      "photo": null
+    },
+    {
+      "date": "2026-11-18",
+      "predicted_pct": null,
+      "snow_fell": false,
+      "new_snow_in": 0.0,
+      "depth_in": 0.0,
+      "snow_day": null,
+      "weather_snowfall_in": 0.0,
+      "photo": null
+    },
+    {
+      "date": "2026-11-19",
+      "predicted_pct": 8,
+      "snow_fell": false,
+      "new_snow_in": 0.0,
+      "depth_in": 0.0,
+      "snow_day": null,
+      "weather_snowfall_in": 0.0,
+      "photo": null
+    },
+    {
+      "date": "2026-11-20",
+      "predicted_pct": 8,
+      "snow_fell": false,
+      "new_snow_in": 0.0,
+      "depth_in": 0.0,
+      "snow_day": null,
+      "weather_snowfall_in": 0.0,
+      "photo": null
+    },
+    {
+      "date": "2026-11-21",
+      "predicted_pct": 0,
+      "snow_fell": false,
+      "new_snow_in": 0.0,
+      "depth_in": 0.0,
+      "snow_day": null,
+      "weather_snowfall_in": 0.0,
+      "photo": null
+    },
+    {
+      "date": "2026-11-22",
+      "predicted_pct": 6,
+      "snow_fell": false,
+      "new_snow_in": 0.0,
+      "depth_in": 0.0,
+      "snow_day": null,
+      "weather_snowfall_in": 0.0,
+      "photo": null
+    },
+    {
+      "date": "2026-11-23",
+      "predicted_pct": 2,
+      "snow_fell": false,
+      "new_snow_in": 0.0,
+      "depth_in": 0.0,
+      "snow_day": null,
+      "weather_snowfall_in": 0.0,
+      "photo": null
+    },
+    {
+      "date": "2026-11-24",
+      "predicted_pct": 2,
+      "snow_fell": false,
+      "new_snow_in": 0.0,
+      "depth_in": 0.0,
+      "snow_day": null,
+      "weather_snowfall_in": 0.0,
+      "photo": null
+    },
+    {
+      "date": "2026-11-25",
+      "predicted_pct": 38,
+      "snow_fell": true,
+      "new_snow_in": 0.4,
+      "depth_in": 0.4,
+      "snow_day": null,
+      "weather_snowfall_in": 0.3,
+      "photo": "media/demo/snow/2026-11-25.jpg"
+    },
+    {
+      "date": "2026-11-26",
+      "predicted_pct": 1,
+      "snow_fell": false,
+      "new_snow_in": 0.0,
+      "depth_in": 0.2,
+      "snow_day": null,
+      "weather_snowfall_in": 0.0,
+      "photo": "media/demo/snow/2026-11-26.jpg"
+    },
+    {
+      "date": "2026-11-27",
+      "predicted_pct": 6,
+      "snow_fell": false,
+      "new_snow_in": 0.0,
+      "depth_in": 0.0,
+      "snow_day": null,
+      "weather_snowfall_in": 0.0,
+      "photo": null
+    },
+    {
+      "date": "2026-11-28",
+      "predicted_pct": 5,
+      "snow_fell": false,
+      "new_snow_in": 0.0,
+      "depth_in": 0.0,
+      "snow_day": null,
+      "weather_snowfall_in": 0.0,
+      "photo": null
+    },
+    {
+      "date": "2026-11-29",
+      "predicted_pct": null,
+      "snow_fell": false,
+      "new_snow_in": 0.0,
+      "depth_in": 0.0,
+      "snow_day": null,
+      "weather_snowfall_in": 0.0,
+      "photo": null
+    },
+    {
+      "date": "2026-11-30",
+      "predicted_pct": 3,
+      "snow_fell": false,
+      "new_snow_in": 0.0,
+      "depth_in": 0.0,
+      "snow_day": null,
+      "weather_snowfall_in": 0.0,
+      "photo": null
+    },
+    {
+      "date": "2026-12-01",
+      "predicted_pct": 64,
+      "snow_fell": true,
+      "new_snow_in": 1.6,
+      "depth_in": 1.6,
+      "snow_day": false,
+      "weather_snowfall_in": 1.3,
+      "photo": "media/demo/snow/2026-12-01.jpg"
+    },
+    {
+      "date": "2026-12-02",
+      "predicted_pct": 0,
+      "snow_fell": false,
+      "new_snow_in": 0.0,
+      "depth_in": 1.4,
+      "snow_day": null,
+      "weather_snowfall_in": 0.0,
+      "photo": "media/demo/snow/2026-12-02.jpg"
+    }
+  ],
+  "stats": {
+    "n": 19,
+    "hits": 17,
+    "accuracy": 0.89,
+    "brier": 0.045,
+    "calibration": [
+      {"bin": "0-10", "lo": 0, "hi": 10, "n": 16, "predicted_avg": 3.9, "observed_rate": 0.0},
+      {"bin": "30-40", "lo": 30, "hi": 40, "n": 1, "predicted_avg": 38.0, "observed_rate": 1.0},
+      {"bin": "50-60", "lo": 50, "hi": 60, "n": 1, "predicted_avg": 55.0, "observed_rate": 0.0},
+      {"bin": "60-70", "lo": 60, "hi": 70, "n": 1, "predicted_avg": 64.0, "observed_rate": 1.0}
+    ]
+  },
+  "badge": {"text": "The snow-day forecast was right 17 of 19 mornings", "accuracy": 0.89}
+}
