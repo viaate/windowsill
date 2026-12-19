@@ -1,0 +1,20 @@
+/* ==========================================================================
+   regular.html: the little that the kit's parts don't do by themselves.
+   Kit tokens and art pixels (--px) only: no new colours, fonts, sizes or shapes.
+   ========================================================================== */
+
+/* the first line (species, visits) is one button high for every regular, and the visits stay on
+   the right: with no species to show (a secret not found yet), "2 visits" alone would otherwise
+   sit right under the corner tag */
+.regular-details .row.is-apart { min-height: 44px; }
+.regular-details .row.is-apart > .hud:only-child { margin-left: auto; }
+
+/* the visit calendar is the kit's pager as it is (month, its days, the arrows under them). A
+   31-day month is 154 ap: where that doesn't fit, regular.js caps the row so the days wrap into
+   two even lines (16 + 15). The lines are 2 ap apart, so today's cursor never touches a day. */
+.regular-cal .pips { flex-wrap: wrap; row-gap: calc(2 * var(--px)); }
+
+/* the visits: a later visit the same day is named by its time, but the first slot of a page
+   always by its day (each page is its own grid), so no page starts with a bare time */
+.regular-visits .slot-cell:not(:first-child) > .regular-day,
+.regular-visits .slot-cell:first-child > .regular-day + .slot-name { display: none; }

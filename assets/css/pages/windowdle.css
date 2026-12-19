@@ -1,0 +1,104 @@
+/* ==========================================================================
+   windowdle.html: the little that the kit's parts don't do by themselves.
+   Kit tokens and art pixels (--px) only: no new colours, fonts, sizes or shapes.
+   ========================================================================== */
+
+/* the photo is 16:9: a phone held sideways puts it beside the guess (the kit's .cols rule) */
+.windowdle-game, .windowdle-wait, .windowdle-results { --main-ratio: 16 / 9; }
+
+/* the round's top row: the rounds (pips) and, once the guess is in, its points, on the corner
+   tag's band at the top right (the tag sits 1 ap down, 13 ap tall; 11 ap from 700px, as the
+   panel's padding grows from 6 to 8 ap). Out of the flow, so the question is the first line
+   under the tag, as in every tagged panel, and nothing under it moves. */
+.windowdle-controls .windowdle-tally {
+  position: absolute;
+  top: var(--px);
+  right: calc(6 * var(--px));
+  height: calc(13 * var(--px));
+  flex-wrap: nowrap;
+  gap: calc(4 * var(--px));
+}
+@media (min-width: 700px) {
+  .windowdle-controls .windowdle-tally { right: calc(8 * var(--px)); height: calc(11 * var(--px)); }
+}
+/* (flex boxes, not text lines: no line box of their own, so the row is as tall in every browser) */
+.windowdle-pips, .windowdle-points { display: flex; align-items: center; }
+/* the question, then the answer once the guess is in (one line's room either way) */
+.windowdle-line { min-height: var(--body-lh); }
+
+/* the guess control (windowdle/picker.js): the kit's pager bar with the readout between the
+   arrow keys (the arrows at the ends, so a longer readout never moves them), then the scale.
+   Three columns: a readout too long for its room (big text) wraps between the arrows, never
+   over them, and the arrows stay on top for a press. Its lines a Jersey line apart (the HUD's
+   own line hugs the capitals, so wrapped lines would run into each other); one line is as
+   tall as the icon beside it, so nothing moves at the usual sizes. */
+.windowdle-steps {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  touch-action: manipulation;        /* a held arrow repeats: no double-tap zoom, no callout */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.windowdle-steps > .btn { position: relative; z-index: 1; }
+.windowdle-readout { display: flex; justify-content: center; min-width: 0; }
+.windowdle-readout > .hud { min-width: 0; white-space: normal; text-align: center; line-height: var(--lh2); }
+
+/* the scale: the answer's caret, the kit's meter bar, the guess's caret, the axis. The whole
+   box takes a press or a drag; an up-down swipe on it still scrolls the page. --bar is the
+   bar's width in art pixels (3 per cell + 3), set by picker.js. */
+.windowdle-scale {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--px);
+  padding: calc(2 * var(--px)) 0;
+  cursor: pointer;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.windowdle-pick.is-locked .windowdle-scale { cursor: default; }
+.windowdle-marks {
+  position: relative;
+  width: calc(var(--bar, 75) * var(--px));
+  height: calc(5 * var(--px));
+}
+.windowdle-mark { position: absolute; top: 0; left: calc(var(--x, 0) * var(--px)); }
+/* (the words wrap only when the text is made very big; each keeps 2 ap clear before the next,
+   which starts at its own mark) */
+.windowdle-axis {
+  width: calc(var(--bar, 75) * var(--px));
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  font: var(--t1) / var(--lh1) var(--jersey);
+  color: var(--ink);
+}
+.windowdle-axis:not(.is-ends) > .lbl { padding-right: calc(2 * var(--px)); }
+/* the day scale names its two ends */
+.windowdle-axis.is-ends { display: flex; justify-content: space-between; gap: calc(4 * var(--px)); }
+.windowdle-axis.is-ends > :last-child { text-align: right; }
+
+/* results on a wide screen: the photos and the scoreboard half and half (the kit's plain
+   .cols split), so the score, the rounds and both buttons fit one screen. Not on a short
+   screen held sideways: the kit's rule keeps the photo short there. */
+@media (min-width: 900px) and (min-height: 541px) {
+  .cols.windowdle-results { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+/* results: a scoreboard in the label size (the kit's table, five short rows), the points
+   column lined up on the right */
+.windowdle-table td { font: var(--t1) / var(--lh1) var(--jersey); padding-block: calc(2 * var(--px)); }
+.windowdle-table .is-num { text-align: right; }
+
+/* streak / best streak / played: three readouts side by side, the word over the number
+   (proposed to the kit as a shared part; until then it lives here) */
+.windowdle-stats {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(2 * var(--px)) calc(4 * var(--px));
+}
+.windowdle-stats > div { display: flex; flex-direction: column; min-width: 0; }
+.windowdle-stats dt { font: var(--t1) / var(--lh1) var(--jersey); color: var(--ink-soft); }
+.windowdle-stats dd { margin: 0; font: var(--t2) / var(--lh2) var(--jersey); color: var(--ink); }

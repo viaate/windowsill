@@ -1,0 +1,33 @@
+{
+  "generated": "2026-12-02T15:42:00-06:00",
+  "demo": true,
+  "date": "2026-11-30",
+  "number": 5,
+  "rounds": [
+    {
+      "img": "media/demo/wd/2026-11-30/1.jpg",
+      "mode": "time",
+      "answer": "MjAyNi0xMS0yOVQxMjowMToxOS0wNjowMA=="
+    },
+    {
+      "img": "media/demo/wd/2026-11-30/2.jpg",
+      "mode": "time",
+      "answer": "MjAyNi0xMS0yNlQxMzowMjoxNy0wNjowMA=="
+    },
+    {
+      "img": "media/demo/wd/2026-11-30/3.jpg",
+      "mode": "time",
+      "answer": "MjAyNi0xMS0yOVQwOTowMjoyNi0wNjowMA=="
+    },
+    {
+      "img": "media/demo/wd/2026-11-30/4.jpg",
+      "mode": "datetime",
+      "answer": "MjAyNi0xMS0xOFQxNDowMTozMi0wNjowMA=="
+    },
+    {
+      "img": "media/demo/wd/2026-11-30/5.jpg",
+      "mode": "datetime",
+      "answer": "MjAyNi0xMS0wMVQwNzowMjo0NS0wNjowMA=="
+    }
+  ]
+}

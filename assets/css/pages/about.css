@@ -1,0 +1,93 @@
+/* about.css: the about page's own layout (linked after site.css).
+   Only what the kit has no part for yet: a picture in front of a line of words, the sources
+   list in its sheet, a link that keeps whole, the pairs' line in em, a pairs label on its
+   value's first line, and the first paint before the tabs are built. Kit tokens and whole art
+   pixels (var(--px)) only: no new colours, fonts or sizes. (Asked for as kit parts in the page
+   report; when they land this file can go.) */
+
+/* Until about.js has put the three sections into folder tabs, only "how" shows, so a slow phone
+   never sees three sections jump into one tab. Without JavaScript all three show (scripting:
+   none), and so they do when the build fails: about.js, or the script tag when the module never
+   arrives, adds .about-flat. Once built, the sections live in the folder and this stops
+   matching. */
+@media (scripting: enabled) {
+  #about-book:not(.about-flat) > :is(#rarity, #credits) { display: none; }
+}
+
+/* lines with a picture in front (how it works, the promises, the "?" slot, regulars). The list
+   is one grid, so every line's words start at the same place; each line spans both columns.
+   A browser without subgrid (Safari before 16, so iOS 15; Chrome before 117) gives each line
+   its own two columns, so the line sets the same 5 ap gap itself, or the picture touches its
+   words. With subgrid the gap is the same as the list's: nothing moves. */
+.about-lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: calc(4 * var(--px)) calc(5 * var(--px));
+}
+.about-lines.is-steps { row-gap: calc(6 * var(--px)); }
+.about-lines > li {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);   /* browsers without subgrid */
+  grid-template-columns: subgrid;
+  column-gap: calc(5 * var(--px));                     /* = the list's column gap */
+  align-items: center;
+}
+.about-lines > li > :first-child { justify-self: center; }
+
+/* The tiers and the credits are the kit's pairs (dl.pairs in a .pairs-box), which put each value
+   under its label when the box is under 440px. With big font pixels (125 % scaling: 26.4px
+   words) "a few times a season" stops fitting beside "uncommon" before that, so here the line is
+   20 em of the box's own words (440px at 22px, 528px at 26.4px). Asked of the kit; this goes when
+   .pairs-box counts in em. */
+@container (max-width: 20em) {
+  .about-pairs .pairs { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  .about-pairs .pairs > dt:not(:first-child) { margin-top: calc(4 * var(--px)); }
+  .about-pairs .pairs.is-rarity > dd { padding-left: calc(14 * var(--px)); }
+}
+
+/* iOS 15 (Safari before 16) has no container queries, so neither the kit's 440px rule nor the
+   one above ever matches and the credits scroll sideways on a phone: the same at phone widths
+   (a window up to 515px wide holds a box under 440px) */
+@supports not (container-type: inline-size) {
+  @media (max-width: 515px) {
+    .about-pairs .pairs { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+    .about-pairs .pairs > dt:not(:first-child) { margin-top: calc(4 * var(--px)); }
+    .about-pairs .pairs.is-rarity > dd { padding-left: calc(14 * var(--px)); }
+  }
+}
+
+/* the credits: a label sits on the first line of its value (the kit's pairs centre it, which
+   leaves it between two lines when a value wraps) */
+.about-pairs .pairs:not(.is-rarity) { align-items: first baseline; }
+
+/* a link that would break at its hyphen ("open-" / "meteo.com") goes to the next line whole */
+.about-nowrap { white-space: nowrap; }
+
+/* the species sources, a page at a time in their sheet: a plain list with a 2 ap tan-dk square
+   in front of each */
+.about-sources {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(3 * var(--px));
+}
+.about-sources > li {
+  display: grid;
+  grid-template-columns: calc(2 * var(--px)) minmax(0, 1fr);
+  align-items: start;
+  gap: calc(4 * var(--px));
+  overflow-wrap: anywhere;
+}
+.about-sources > li::before {
+  content: "";
+  width: calc(2 * var(--px));
+  height: calc(2 * var(--px));
+  margin-top: round(down, var(--body-lh) / 2 - var(--px), var(--px));   /* the middle of the first line */
+  background: var(--tan-dk);
+}

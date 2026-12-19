@@ -1,0 +1,32 @@
+/* ==========================================================================
+   snow.html: the little that the kit's parts don't do by themselves.
+   Kit tokens and art pixels (--px) only: no new colours, fonts, sizes or shapes.
+   ========================================================================== */
+
+/* this morning: the words take the rest of the sill's row and wrap there on a phone, rather
+   than dropping under a small picture */
+.snow-says { flex: 1 1 0; min-width: calc(56 * var(--px)); }
+/* its two lines even ("2.4 in of / new snow.", not "2.4 in of new / snow."): the kit's "no lone
+   word on a last line" for a heading-size line (pretty leaves two-line ones as they are) */
+.snow-says > .t2 { text-wrap: balance; }
+
+/* the winter's calendar is the kit's pager as it is (a month, its mornings as big pips, the
+   arrows under them). A 31-day month is 154 ap: where that doesn't fit, snow.js caps the row so
+   the days wrap into two even lines (16 + 15), as on a regular's visit calendar. The lines are
+   2 ap apart, so today's cursor never touches a day. */
+.snow-cal .pips { flex-wrap: wrap; row-gap: calc(2 * var(--px)); }
+
+/* this winter across the page (from 900px): its numbers | its calendar, 2 : 3 (the kit's
+   side | main split), so a month's days stay on one line from 900px on, and the panel keeps
+   one shape from a tablet to a laptop. (Not .is-side-main: its phone-held-sideways rule sizes
+   the first column for a photo.) */
+@media (min-width: 900px) {
+  .cols.snow-winter-cols { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+}
+
+/* the weather credit's link goes to the next line whole, never "open-" / "meteo.com" */
+.snow-nowrap { white-space: nowrap; }
+
+/* a block drawn again whose control went gives the focus to its title: not a control, no ring
+   (as the kit does for a sheet's title and home's empty tray) */
+.snow-morning > h2:focus, .snow-forecast > h2:focus, .snow-winter > h2:focus { outline: none; }

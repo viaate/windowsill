@@ -1,0 +1,132 @@
+/* windowsill · pages/sky.css (sky.html): the sky clock page's own layout. Kit tokens and whole
+   art pixels only; every look comes from the kit (frame, tray, photo frame, pairs, pager bar,
+   toggles, table, sheet). */
+
+/* a phone held sideways: the clock's column is half again as wide as the screen is tall (less
+   the nav): a dial of 42 ap (780x360) to 56 ap (844x390) beside its hour words, with no sun in
+   the middle so its rings get the room (sky.js). Any wider and the three tabs beside it go to
+   two rows on more 360px-tall phones (they do at 700-735px) */
+.sky-cols { --main-ratio: 3 / 2; }
+
+/* the plaque hangs 7 ap into the frame, so the clock's tray keeps 10 ap under "noon": 7 ap of
+   air between the word and the plaque, so they never read as one line ("noon today") */
+.sky-clock > .tray { padding-bottom: calc(10 * var(--px)); }
+
+/* the clock face with its four hour words around it */
+.sky-dial {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  align-items: center;
+  justify-content: center;
+  gap: calc(2 * var(--px));
+}
+.sky-dial > .lbl { white-space: nowrap; }
+.sky-h-top { grid-area: 1 / 2; justify-self: center; }
+.sky-h-left { grid-area: 2 / 1; }
+.sky-face { grid-area: 2 / 2; display: grid; place-items: center; }
+.sky-h-right { grid-area: 2 / 3; }
+.sky-h-bottom { grid-area: 3 / 2; justify-self: center; }
+.sky-face > * { grid-area: 1 / 1; }
+.sky-face > canvas, .sky-strip, .sky-bars { display: block; }
+.sky-face > canvas, .sky-bars { cursor: pointer; }
+
+/* the day's strip (or the two days' strips) is as wide as its tray allows (72 to 180 ap): its
+   hour words a quarter of it apart */
+.sky-day .pixel-axis { grid-template-columns: repeat(4, calc(var(--sky-q, 30) * var(--px))); }
+/* two days: the second day's name sits with its own strip, clear of the first one */
+.sky-day > .sky-strip + .lbl { margin-top: calc(4 * var(--px)); }
+
+/* the year's pointers and month words sit on whole art pixels over and under the columns (the
+   arrow under them, .is-under, marks the held day while comparing) */
+.sky-pointer { position: relative; height: calc(7 * var(--px)); }
+.sky-pointer > .spr { position: absolute; top: 0; }
+/* (the month row is one t1 line high, in em: 48/56 em is --lh1, and it grows with the words when
+   a browser makes only the text bigger, so they never run into the arrows under them) */
+.sky-months { position: relative; height: calc(48em / 56); font: var(--t1) / calc(48em / 56) var(--jersey); }
+.sky-months > span { position: absolute; top: 0; white-space: nowrap; }
+
+/* the date between the arrows (and the sheet's month word) sits over hidden copies of the widest
+   it can say ("yesterday", "nov 00", "nov 2026"), so the arrows never move */
+.sky-count { display: inline-grid; }
+.sky-count > * { grid-area: 1 / 1; }
+.sky-count > .sky-widest { visibility: hidden; }
+.sky-count > .btn-quiet { justify-self: center; }
+
+/* two days: their sunrise, sunset and daylight side by side. ink-deep on tan (the kit's th is
+   ink, 3.3:1 there), no lines, the columns as wide as their words */
+.sky-vs { width: auto; }
+.sky-vs th, .sky-vs td {
+  font: var(--t1) / var(--lh1) var(--jersey);
+  color: var(--ink-deep);
+  padding: var(--px) calc(4 * var(--px)) var(--px) 0;
+  border: 0;
+  text-align: left;
+}
+
+/* two days' pictures: a row per kind, the older day on the left */
+.sky-pairs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(4 * var(--px));
+  align-items: start;
+}
+
+/* the days sheet: a month a page, 7 x 6 keys of k ap, 1 ap apart (44px keys on a phone, 60px
+   from 700px), so every month is the same height. A key is never under a 44px tap, however the
+   art pixel rounds (1 ap is 1.9px at 262.5 %: 22 ap would be 42px) */
+.sky-cal {
+  --k: 22;
+  --nh: 5;
+  --key: max(44px, calc(var(--k) * var(--px)));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(2 * var(--px));
+}
+@media (min-width: 700px) { .sky-cal { --k: 20; --nh: 4; } }
+.sky-week, .sky-grid {
+  display: grid;
+  grid-template-columns: repeat(7, var(--key));
+  column-gap: var(--px);
+  justify-content: center;
+}
+.sky-week > span { font: var(--t1) / var(--lh1) var(--jersey); color: var(--ink); text-align: center; }
+.sky-grid { grid-template-rows: repeat(6, var(--key)); row-gap: var(--px); }
+/* a day's key: the kit toggle's face, its number over a chip of its own sky (pressed: the
+   picked days, 2 ap lower like every pressed face) */
+.sky-key.toggle {
+  min-width: 0;
+  min-height: 0;
+  width: var(--key);
+  height: var(--key);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--px);
+  padding: calc(4 * var(--px)) 0 0;
+}
+.sky-key.toggle[aria-pressed="true"] { padding: calc(6 * var(--px)) 0 0; }
+.sky-key:focus-visible { z-index: 1; }   /* its ring whole over the keys beside it */
+.sky-n {
+  display: block;
+  height: calc(var(--nh) * var(--px));
+  color: var(--cream-hi);
+  font: var(--t1) / calc(var(--nh) * var(--px)) var(--jersey);
+}
+.sky-chip {
+  display: block;
+  box-sizing: border-box;
+  width: calc((var(--k) - 8) * var(--px));
+  height: calc((var(--k) - 10 - var(--nh)) * var(--px));
+  border: var(--px) solid var(--ink-deep);
+  background: var(--c, transparent);
+}
+/* a date with no day: its number, level with a key's */
+.sky-off {
+  display: grid;
+  place-items: start center;
+  padding-top: calc(4 * var(--px));
+  color: var(--ink);
+  font: var(--t1) / calc(var(--nh) * var(--px)) var(--jersey);
+}
