@@ -1,0 +1,81 @@
+{
+  "generated": "2026-12-02T15:42:00-06:00",
+  "demo": true,
+  "individuals": [
+    {
+      "id": 1,
+      "name": "Pepper",
+      "species": "northern-cardinal",
+      "color": "#A63A2C",
+      "notes": "the brightest red one; first at the feeder most mornings",
+      "visits": 23,
+      "first": "2026-11-11T15:16:07-06:00",
+      "last": "2026-12-02T07:31:22-06:00",
+      "hours": [0, 0, 0, 0, 0, 0, 0, 3, 4, 2, 0, 0, 1, 0, 1, 7, 5, 0, 0, 0, 0, 0, 0, 0],
+      "cover": {
+        "photo": "media/demo/s/northern-cardinal-md1_show.jpg",
+        "thumb": "media/demo/s/northern-cardinal-md1_thumb.jpg"
+      }
+    },
+    {
+      "id": 2,
+      "name": "Paprika",
+      "species": "northern-cardinal",
+      "color": "#8C5A2E",
+      "notes": "Pepper's mate; warm tan with an orange bill",
+      "visits": 18,
+      "first": "2026-11-13T16:35:53-06:00",
+      "last": "2026-12-01T09:25:14-06:00",
+      "hours": [0, 0, 0, 0, 0, 0, 0, 1, 4, 1, 2, 1, 1, 1, 1, 3, 3, 0, 0, 0, 0, 0, 0, 0],
+      "cover": {
+        "photo": "media/demo/s/northern-cardinal-fd3_show.jpg",
+        "thumb": "media/demo/s/northern-cardinal-fd3_thumb.jpg"
+      }
+    },
+    {
+      "id": 3,
+      "name": "Biscuit",
+      "species": "eastern-gray-squirrel",
+      "color": "#5A6470",
+      "notes": "notch in left ear",
+      "visits": 24,
+      "first": "2026-11-11T07:35:04-06:00",
+      "last": "2026-12-02T12:05:15-06:00",
+      "hours": [0, 0, 0, 0, 0, 0, 0, 1, 1, 3, 5, 3, 1, 1, 4, 4, 1, 0, 0, 0, 0, 0, 0, 0],
+      "cover": {
+        "photo": "media/demo/s/eastern-gray-squirrel-ad1_show.jpg",
+        "thumb": "media/demo/s/eastern-gray-squirrel-ad1_thumb.jpg"
+      }
+    },
+    {
+      "id": 4,
+      "name": "Bluster",
+      "species": "blue-jay",
+      "color": "#3D6A9E",
+      "notes": "loudest jay on the block; one bent tail feather",
+      "visits": 7,
+      "first": "2026-11-23T08:41:14-06:00",
+      "last": "2026-12-02T13:12:34-06:00",
+      "hours": [0, 0, 0, 0, 0, 0, 0, 1, 3, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+      "cover": {
+        "photo": "media/demo/s/blue-jay-as1_show.jpg",
+        "thumb": "media/demo/s/blue-jay-as1_thumb.jpg"
+      }
+    },
+    {
+      "id": 5,
+      "name": "Butterscotch",
+      "species": "american-goldfinch",
+      "color": "#E3C46B",
+      "notes": "the palest goldfinch; waits in the hedge until the tray is clear",
+      "visits": 7,
+      "first": "2026-11-20T14:43:44-06:00",
+      "last": "2026-12-02T15:35:27-06:00",
+      "hours": [0, 0, 0, 0, 0, 0, 0, 1, 2, 0, 0, 0, 0, 1, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+      "cover": {
+        "photo": "media/demo/s/american-goldfinch-as1_show.jpg",
+        "thumb": "media/demo/s/american-goldfinch-as1_thumb.jpg"
+      }
+    }
+  ]
+}

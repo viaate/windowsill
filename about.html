@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>about · windowsill</title>
+  <meta name="description" content="how the window logbook works">
+  <meta name="theme-color" content="#F6E6CF">
+  <meta name="color-scheme" content="only light">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Pixelify+Sans:wght@400..700&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/pages/about.css">
+  <link rel="modulepreload" href="assets/js/core.js">
+  <link rel="modulepreload" href="assets/js/ui.js">
+  <link rel="modulepreload" href="assets/img/px/sprites.js">
+</head>
+
+<!--
+  about.html: what this site is, how rarity works, who made the parts.
+  The words live here as plain HTML, so the page reads fine without JavaScript (all three
+  sections, one after another). assets/js/pages/about.js puts them into folder tabs
+  [how | rarity | credits], swaps each tier word for its gem label, adds the sample "?" slot,
+  the species sources row and sheet (from data/species.json) and, while the site shows demo
+  data, the note that explains the "demo data" tag (that tag links to about.html#demo).
+  ?tab=rarity or ?tab=credits opens a tab; #demo opens "how" at the note.
+  Lists are short lines, not sentences: at most two short sentences in a row (SPEC 8.10).
+-->
+<body data-page="about">
+  <header data-chrome></header>
+
+  <main id="main" class="page">
+    <div class="title-row">
+      <h1 class="floating-title">about</h1>
+    </div>
+    <section class="panel" id="did-not-load" hidden>
+      <div class="empty">
+        <img class="spr" src="assets/img/px/sleepy-bird.png" alt="" aria-hidden="true" width="32" height="28" style="--w: 32; --h: 28" loading="lazy" draggable="false" onerror="this.style.opacity = 0">
+        <div class="empty-text">
+          <p>this page did not load. try again soon.</p>
+          <a class="btn btn-secondary" href=""><span class="lbl">try again</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- about.css shows only "how" here until about.js has built the tabs (no jump on a slow
+         phone); .about-flat (added if the build or the script fails) shows all three again -->
+    <div id="about-book" class="stack">
+
+      <section id="how" class="stack" aria-labelledby="about-how-title">
+        <div class="cols">
+          <div class="panel">
+            <h2 id="about-how-title">how it works</h2>
+            <ol class="about-lines is-steps">
+              <li><img data-sprite="window" alt=""><p>a camera in a window in kansas city watches a bird feeder</p></li>
+              <li><img data-sprite="logbook" alt=""><p>a small computer at home spots each visitor and logs it with a photo</p></li>
+              <li><img data-sprite="about" alt=""><p>these pages update about four times an hour</p></li>
+            </ol>
+          </div>
+          <div class="stack">
+            <section class="panel" aria-labelledby="about-promises-title">
+              <h2 id="about-promises-title">promises</h2>
+              <ul class="about-lines">
+                <li><img data-sprite="check" alt=""><p>no sound, ever</p></li>
+                <li><img data-sprite="check" alt=""><p>people are never shown</p></li>
+                <li><img data-sprite="check" alt=""><p>the place is only ever kansas city</p></li>
+              </ul>
+            </section>
+            <!-- shown by about.js only while this site shows demo data (the tag only exists then) -->
+            <div id="demo" class="panel" hidden>
+              <span class="tag is-corner"><span class="lbl">demo data</span></span>
+              <p>pages with this tag show test visitors, not real ones.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="rarity" class="stack" aria-labelledby="about-rarity-title">
+        <h2 id="about-rarity-title">rarity</h2>
+        <div class="cols">
+          <div class="panel">
+            <div class="stack pairs-box about-pairs">
+              <dl class="pairs is-rarity">
+                <dt data-tier="common">common</dt><dd>most weeks</dd>
+                <dt data-tier="uncommon">uncommon</dt><dd>some weeks</dd>
+                <dt data-tier="rare">rare</dt><dd>a few times a season</dd>
+                <dt data-tier="legendary">legendary</dt><dd>a lucky day</dd>
+                <dt data-tier="secret">secret</dt><dd>not expected here</dd>
+              </dl>
+              <p>rarity changes with the season.</p>
+            </div>
+          </div>
+          <div class="panel">
+            <ul class="about-lines">
+              <!-- about.js puts a sample "?" slot in front of this line -->
+              <li><span data-about="secret-slot"></span><p>a ? is a secret not found yet, and its hint is the only clue</p></li>
+              <li><img data-sprite="regulars" alt=""><p>regulars are visitors known by name</p></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="credits" class="stack" aria-labelledby="about-credits-title">
+        <h2 id="about-credits-title">credits</h2>
+        <div class="panel">
+          <div class="pairs-box about-pairs">
+            <!-- about.js adds a last row, "species list" with the species sources button, when
+                 species.json is there -->
+            <dl class="pairs" id="about-credits-list">
+              <!-- no-break spaces keep each name whole: a wrap only ever comes after a comma -->
+              <dt class="t2">fonts</dt><dd>jersey&nbsp;10, pixelify&nbsp;sans, sil&nbsp;open&nbsp;font&nbsp;license</dd>
+              <dt class="t2">spotting</dt><dd>frigate</dd>
+              <dt class="t2">weather</dt><dd><span>data by <a class="about-nowrap" href="https://open-meteo.com/">open-meteo.com</a></span></dd>
+              <dt class="t2">art</dt><dd>all drawn for this site</dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer data-chrome></footer>
+
+  <!-- a module that never arrives (a dropped connection) leaves all three sections showing -->
+  <script>
+    /* the page's scripts failed (one did not arrive, this browser cannot read them, or one
+       stopped while it ran): the "did not load" panel instead of a bare title. mountChrome()
+       removes the panel once the scripts have run. Safari says nothing when a script stops
+       while it runs, so the panel also shows if they still have not run 5 s after load (load
+       waits for the scripts to arrive). */
+    function wsDidNotLoad() {
+      var p = document.getElementById('did-not-load');
+      if (!p) return;
+      p.hidden = false;
+      document.getElementById('about-book').classList.add('about-flat');   // about: all three sections
+    }
+    addEventListener('error', wsDidNotLoad);
+    addEventListener('load', function () { setTimeout(wsDidNotLoad, 5000); });
+  </script>
+  <script nomodule>wsDidNotLoad();</script>
+  <script type="module" src="assets/js/pages/about.js" onerror="wsDidNotLoad()"></script>
+</body>
+</html>

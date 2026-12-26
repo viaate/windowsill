@@ -1,0 +1,160 @@
+{
+  "generated": "2026-12-02T15:42:00-06:00",
+  "demo": true,
+  "days": [
+    {
+      "date": "2026-11-11",
+      "photo": "media/demo/noon/2026-11-11.jpg",
+      "thumb": "media/demo/noon/2026-11-11_thumb.jpg",
+      "weather": {"temp_f": 54.4, "temp_c": 12.5, "code": 2, "text": "Partly cloudy", "snow_depth_in": 0.0},
+      "caption": "sun and clouds"
+    },
+    {
+      "date": "2026-11-12",
+      "photo": "media/demo/noon/2026-11-12.jpg",
+      "thumb": "media/demo/noon/2026-11-12_thumb.jpg",
+      "weather": {"temp_f": 48.8, "temp_c": 9.3, "code": 61, "text": "Light rain", "snow_depth_in": 0.0},
+      "caption": "rainy and grey"
+    },
+    {
+      "date": "2026-11-13",
+      "photo": "media/demo/noon/2026-11-13.jpg",
+      "thumb": "media/demo/noon/2026-11-13_thumb.jpg",
+      "weather": {"temp_f": 51.4, "temp_c": 10.8, "code": 2, "text": "Partly cloudy", "snow_depth_in": 0.0},
+      "caption": "sun and clouds"
+    },
+    {
+      "date": "2026-11-14",
+      "photo": "media/demo/noon/2026-11-14.jpg",
+      "thumb": "media/demo/noon/2026-11-14_thumb.jpg",
+      "weather": {"temp_f": 52.1, "temp_c": 11.2, "code": 3, "text": "Overcast", "snow_depth_in": 0.0},
+      "caption": "grey and still"
+    },
+    {
+      "date": "2026-11-15",
+      "photo": "media/demo/noon/2026-11-15.jpg",
+      "thumb": "media/demo/noon/2026-11-15_thumb.jpg",
+      "weather": {"temp_f": 45.4, "temp_c": 7.5, "code": 2, "text": "Partly cloudy", "snow_depth_in": 0.0},
+      "caption": "sun and clouds"
+    },
+    {
+      "date": "2026-11-16",
+      "photo": "media/demo/noon/2026-11-16.jpg",
+      "thumb": "media/demo/noon/2026-11-16_thumb.jpg",
+      "weather": {"temp_f": 42.8, "temp_c": 6.0, "code": 2, "text": "Partly cloudy", "snow_depth_in": 0.0},
+      "caption": "sun and clouds"
+    },
+    {
+      "date": "2026-11-17",
+      "photo": "media/demo/noon/2026-11-17.jpg",
+      "thumb": "media/demo/noon/2026-11-17_thumb.jpg",
+      "weather": {"temp_f": 41.4, "temp_c": 5.2, "code": 3, "text": "Overcast", "snow_depth_in": 0.0},
+      "caption": "grey and still"
+    },
+    {
+      "date": "2026-11-18",
+      "photo": "media/demo/noon/2026-11-18.jpg",
+      "thumb": "media/demo/noon/2026-11-18_thumb.jpg",
+      "weather": {"temp_f": 42.1, "temp_c": 5.6, "code": 1, "text": "Mainly clear", "snow_depth_in": 0.0},
+      "caption": "clear and sunny"
+    },
+    {
+      "date": "2026-11-19",
+      "photo": null,
+      "thumb": "media/demo/noon/2026-11-19_thumb.jpg",
+      "weather": {"temp_f": 46.7, "temp_c": 8.2, "code": 3, "text": "Overcast", "snow_depth_in": 0.0},
+      "caption": "grey and still"
+    },
+    {
+      "date": "2026-11-20",
+      "photo": "media/demo/noon/2026-11-20.jpg",
+      "thumb": "media/demo/noon/2026-11-20_thumb.jpg",
+      "weather": {"temp_f": 47.7, "temp_c": 8.7, "code": 61, "text": "Light rain", "snow_depth_in": 0.0},
+      "caption": "rainy and grey"
+    },
+    {
+      "date": "2026-11-21",
+      "photo": "media/demo/noon/2026-11-21.jpg",
+      "thumb": "media/demo/noon/2026-11-21_thumb.jpg",
+      "weather": {"temp_f": 42.1, "temp_c": 5.6, "code": 3, "text": "Overcast", "snow_depth_in": 0.0},
+      "caption": "grey and still"
+    },
+    {
+      "date": "2026-11-22",
+      "photo": "media/demo/noon/2026-11-22.jpg",
+      "thumb": "media/demo/noon/2026-11-22_thumb.jpg",
+      "weather": {"temp_f": 42.4, "temp_c": 5.8, "code": 2, "text": "Partly cloudy", "snow_depth_in": 0.0},
+      "caption": "sun and clouds"
+    },
+    {
+      "date": "2026-11-23",
+      "photo": "media/demo/noon/2026-11-23.jpg",
+      "thumb": "media/demo/noon/2026-11-23_thumb.jpg",
+      "weather": {"temp_f": 39.8, "temp_c": 4.3, "code": 1, "text": "Mainly clear", "snow_depth_in": 0.0},
+      "caption": "bright and cold"
+    },
+    {
+      "date": "2026-11-24",
+      "photo": "media/demo/noon/2026-11-24.jpg",
+      "thumb": "media/demo/noon/2026-11-24_thumb.jpg",
+      "weather": {"temp_f": 41.8, "temp_c": 5.5, "code": 0, "text": "Clear sky", "snow_depth_in": 0.0},
+      "caption": "clear and sunny"
+    },
+    {
+      "date": "2026-11-25",
+      "photo": "media/demo/noon/2026-11-25.jpg",
+      "thumb": "media/demo/noon/2026-11-25_thumb.jpg",
+      "weather": {"temp_f": 31.5, "temp_c": -0.3, "code": 3, "text": "Overcast", "snow_depth_in": 0.4},
+      "caption": "first snow of the season"
+    },
+    {
+      "date": "2026-11-26",
+      "photo": "media/demo/noon/2026-11-26.jpg",
+      "thumb": "media/demo/noon/2026-11-26_thumb.jpg",
+      "weather": {"temp_f": 38.1, "temp_c": 3.4, "code": 0, "text": "Clear sky", "snow_depth_in": 0.2},
+      "caption": "thanksgiving, the last of the snow"
+    },
+    {
+      "date": "2026-11-27",
+      "photo": "media/demo/noon/2026-11-27.jpg",
+      "thumb": "media/demo/noon/2026-11-27_thumb.jpg",
+      "weather": {"temp_f": 30.5, "temp_c": -0.8, "code": 1, "text": "Mainly clear", "snow_depth_in": 0.0},
+      "caption": "bright and cold"
+    },
+    {
+      "date": "2026-11-28",
+      "photo": "media/demo/noon/2026-11-28.jpg",
+      "thumb": "media/demo/noon/2026-11-28_thumb.jpg",
+      "weather": {"temp_f": 36.6, "temp_c": 2.6, "code": 1, "text": "Mainly clear", "snow_depth_in": 0.0},
+      "caption": "bright and cold"
+    },
+    {
+      "date": "2026-11-29",
+      "photo": "media/demo/noon/2026-11-29.jpg",
+      "thumb": "media/demo/noon/2026-11-29_thumb.jpg",
+      "weather": {"temp_f": 36.1, "temp_c": 2.3, "code": 0, "text": "Clear sky", "snow_depth_in": 0.0},
+      "caption": "bright and cold"
+    },
+    {
+      "date": "2026-11-30",
+      "photo": "media/demo/noon/2026-11-30.jpg",
+      "thumb": "media/demo/noon/2026-11-30_thumb.jpg",
+      "weather": {"temp_f": 35.8, "temp_c": 2.1, "code": 3, "text": "Overcast", "snow_depth_in": 0.0},
+      "caption": "grey and still"
+    },
+    {
+      "date": "2026-12-01",
+      "photo": "media/demo/noon/2026-12-01.jpg",
+      "thumb": "media/demo/noon/2026-12-01_thumb.jpg",
+      "weather": {"temp_f": 28.5, "temp_c": -1.9, "code": 73, "text": "Snow", "snow_depth_in": 1.6},
+      "caption": "snow falling on the feeder"
+    },
+    {
+      "date": "2026-12-02",
+      "photo": "media/demo/noon/2026-12-02.jpg",
+      "thumb": "media/demo/noon/2026-12-02_thumb.jpg",
+      "weather": {"temp_f": 32.1, "temp_c": 0.0, "code": 2, "text": "Partly cloudy", "snow_depth_in": 1.4},
+      "caption": "snow on the hedge"
+    }
+  ]
+}

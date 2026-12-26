@@ -1,0 +1,552 @@
+{
+  "generated": "2026-12-02T15:42:00-06:00",
+  "demo": true,
+  "totals": {"sightings": 424, "species_seen": 32, "individuals": 5, "secrets": 2},
+  "season": {"key": "winter-2026", "expected": 97, "seen": 23},
+  "species": {
+    "northern-cardinal": {
+      "seen": 52,
+      "first": "2026-11-11T15:16:07-06:00",
+      "last": "2026-12-02T07:31:22-06:00",
+      "by_season": {"winter": 2, "spring": 0, "summer": 0, "fall": 50},
+      "hours": [0, 0, 0, 0, 0, 0, 0, 6, 9, 3, 2, 2, 3, 2, 3, 13, 9, 0, 0, 0, 0, 0, 0, 0],
+      "tier_now": "common",
+      "secret": false,
+      "best": {
+        "photo": "media/demo/s/northern-cardinal-md1_show.jpg",
+        "thumb": "media/demo/s/northern-cardinal-md1_thumb.jpg",
+        "ts": "2026-11-17T16:22:39-06:00",
+        "sighting": "1794954159.995656-apckmz"
+      },
+      "individuals": [1, 2]
+    },
+    "black-capped-chickadee": {
+      "seen": 40,
+      "first": "2026-11-11T16:04:33-06:00",
+      "last": "2026-12-02T14:02:59-06:00",
+      "by_season": {"winter": 4, "spring": 0, "summer": 0, "fall": 36},
+      "hours": [0, 0, 0, 0, 0, 0, 1, 4, 5, 1, 1, 3, 2, 3, 5, 10, 5, 0, 0, 0, 0, 0, 0, 0],
+      "tier_now": "common",
+      "secret": false,
+      "best": {
+        "photo": "media/demo/s/black-capped-chickadee-ad2_show.jpg",
+        "thumb": "media/demo/s/black-capped-chickadee-ad2_thumb.jpg",
+        "ts": "2026-11-22T08:28:21-06:00",
+        "sighting": "1795357701.131214-72afum"
+      },
+      "individuals": []
+    },
+    "eastern-gray-squirrel": {
+      "seen": 37,
+      "first": "2026-11-11T07:35:04-06:00",
+      "last": "2026-12-02T12:05:15-06:00",
+      "by_season": {"winter": 5, "spring": 0, "summer": 0, "fall": 32},
+      "hours": [0, 0, 0, 0, 0, 0, 0, 2, 1, 7, 7, 3, 1, 4, 5, 5, 2, 0, 0, 0, 0, 0, 0, 0],
+      "tier_now": "common",
+      "secret": false,
+      "best": {
+        "photo": "media/demo/s/eastern-gray-squirrel-ad1_show.jpg",
+        "thumb": "media/demo/s/eastern-gray-squirrel-ad1_thumb.jpg",
+        "ts": "2026-11-21T10:26:37-06:00",
+        "sighting": "1795278397.876619-lxolxq"
+      },
+      "individuals": [3]
+    },
+    "dark-eyed-junco": {
+      "seen": 36,
+      "first": "2026-11-11T14:22:52-06:00",
+      "last": "2026-12-02T10:53:47-06:00",
+      "by_season": {"winter": 4, "spring": 0, "summer": 0, "fall": 32},
+      "hours": [0, 0, 0, 0, 0, 0, 0, 1, 8, 4, 3, 2, 1, 1, 7, 5, 4, 0, 0, 0, 0, 0, 0, 0],
+      "tier_now": "common",
+      "secret": false,
+      "best": {
+        "photo": "media/demo/s/dark-eyed-junco-ad4_show.jpg",
+        "thumb": "media/demo/s/dark-eyed-junco-ad4_thumb.jpg",
+        "ts": "2026-11-30T16:37:14-06:00",
+        "sighting": "1796078234.095862-hr9it7"
+      },
+      "individuals": []
+    },
+    "blue-jay": {
+      "seen": 33,
+      "first": "2026-11-11T07:00:46-06:00",
+      "last": "2026-12-02T13:12:34-06:00",
+      "by_season": {"winter": 6, "spring": 0, "summer": 0, "fall": 27},
+      "hours": [0, 0, 0, 0, 0, 0, 0, 5, 5, 1, 3, 1, 1, 2, 3, 8, 4, 0, 0, 0, 0, 0, 0, 0],
+      "tier_now": "common",
+      "secret": false,
+      "best": {
+        "photo": "media/demo/s/blue-jay-as1_show.jpg",
+        "thumb": "media/demo/s/blue-jay-as1_thumb.jpg",
+        "ts": "2026-12-01T14:24:36-06:00",
+        "sighting": "1796156676.652699-2h2xnl"
+      },
+      "individuals": [4]
+    },
+    "house-finch": {
+      "seen": 23,
+      "first": "2026-11-11T16:44:56-06:00",
+      "last": "2026-12-02T08:42:28-06:00",
+      "by_season": {"winter": 2, "spring": 0, "summer": 0, "fall": 21},
+      "hours": [0, 0, 0, 0, 0, 0, 0, 2, 8, 3, 1, 1, 2, 1, 1, 1, 3, 0, 0, 0, 0, 0, 0, 0],
+      "tier_now": "common",
+      "secret": false,
+      "best": {
+        "photo": "media/demo/s/house-finch-md1_show.jpg",
+        "thumb": "media/demo/s/house-finch-md1_thumb.jpg",
+        "ts": "2026-11-16T16:02:45-06:00",
+        "sighting": "1794866565.951042-abmcw8"
+      },
+      "individuals": []
+    },
+    "tufted-titmouse": {
+      "seen": 22,
+      "first": "2026-11-11T13:29:29-06:00",
+      "last": "2026-12-02T15:21:44-06:00",
+      "by_season": {"winter": 6, "spring": 0, "summer": 0, "fall": 16},
+      "hours": [0, 0, 0, 0, 0, 0, 0, 3, 5, 4, 2, 0, 0, 3, 0, 3, 2, 0, 0, 0, 0, 0, 0, 0],
+      "tier_now": "common",
+      "secret": false,
+      "best": {
+        "photo": "media/demo/s/tufted-titmouse-as1_show.jpg",
+        "thumb": "media/demo/s/tufted-titmouse-as1_thumb.jpg",
+        "ts": "2026-12-01T10:29:44-06:00",
+        "sighting": "1796142584.195561-y77411"
+      },
+      "individuals": []
+    },
+    "downy-woodpecker": {
+      "seen": 20,
+      "first": "2026-11-11T14:49:58-06:00",
+      "last": "2026-12-02T14:18:29-06:00",
+      "by_season": {"winter": 2, "spring": 0, "summer": 0, "fall": 18},
+      "hours": [0, 0, 0, 0, 0, 0, 0, 0, 5, 2, 1, 1, 1, 0, 3, 5, 2, 0, 0, 0, 0, 0, 0, 0],
+      "tier_now": "common",
+      "secret": false,
+      "best": {
+        "photo": "media/demo/s/downy-woodpecker-fd1_show.jpg",
+        "thumb": "media/demo/s/downy-woodpecker-fd1_thumb.jpg",
+        "ts": "2026-11-13T15:34:38-06:00",
+        "sighting": "1794605678.429128-4l7ww7"
+      },
+      "individuals": []
+    },
+    "white-breasted-nuthatch": {
+      "seen": 19,
+      "first": "2026-11-11T15:58:02-06:00",
+      "last": "2026-12-02T15:18:43-06:00",
+      "by_season": {"winter": 6, "spring": 0, "summer": 0, "fall": 13},
+      "hours": [0, 0, 0, 0, 0, 0, 0, 3, 3, 2, 0, 0, 3, 1, 1, 3, 3, 0, 0, 0, 0, 0, 0, 0],
+      "tier_now": "common",
+      "secret": false,
+      "best": {
+        "photo": "media/demo/s/white-breasted-nuthatch-ad2_show.jpg",
+        "thumb": "media/demo/s/white-breasted-nuthatch-ad2_thumb.jpg",
+        "ts": "2026-11-19T08:46:53-06:00",
+        "sighting": "1795099613.392711-yl93mz"
+      },
+      "individuals": []
+    },
+    "mourning-dove": {
+      "seen": 18,
+      "first": "2026-11-11T15:18:16-06:00",
+      "last": "2026-12-01T15:15:29-06:00",
+      "by_season": {"winter": 2, "spring": 0, "summer": 0, "fall": 16},
+      "hours": [0, 0, 0, 0, 0, 0, 0, 1, 6, 1, 0, 0, 0, 0, 2, 5, 2, 1, 0, 0, 0, 0, 0, 0],
+      "tier_now": "common",
+      "secret": false,
+      "best": {
+        "photo": "media/demo/s/mourning-dove-ad1_show.jpg",
+        "thumb": "media/demo/s/mourning-dove-ad1_thumb.jpg",
+        "ts": "2026-11-30T15:14:25-06:00",
+        "sighting": "1796073265.509770-oymarm"
+      },
+      "individuals": []
+    },
+    "american-goldfinch": {
+      "seen": 16,
+      "first": "2026-11-11T15:51:40-06:00",
+      "last": "2026-12-02T15:35:27-06:00",
+      "by_season": {"winter": 2, "spring": 0, "summer": 0, "fall": 14},
+      "hours": [0, 0, 0, 0, 0, 0, 0, 2, 3, 1, 0, 2, 0, 1, 3, 2, 2, 0, 0, 0, 0, 0, 0, 0],
+      "tier_now": "common",
+      "secret": false,
+      "best": {
+        "photo": "media/demo/s/american-goldfinch-as1_show.jpg",
+        "thumb": "media/demo/s/american-goldfinch-as1_thumb.jpg",
+        "ts": "2026-12-01T07:59:06-06:00",
+        "sighting": "1796133546.736097-w2kmhu"
+      },
+      "individuals": [5]
+    },
+    "house-sparrow": {
+      "seen": 16,
+      "first": "2026-11-13T15:56:00-06:00",
+      "last": "2026-12-01T08:14:46-06:00",
+      "by_season": {"winter": 1, "spring": 0, "summer": 0, "fall": 15},
+      "hours": [0, 0, 0, 0, 0, 0, 0, 2, 3, 0, 0, 1, 0, 2, 0, 5, 2, 1, 0, 0, 0, 0, 0, 0],
+      "tier_now": "common",
+      "secret": false,
+      "best": {
+        "photo": "media/demo/s/house-sparrow-fd1_show.jpg",
+        "thumb": "media/demo/s/house-sparrow-fd1_thumb.jpg",
+        "ts": "2026-11-20T13:09:22-06:00",
+        "sighting": "1795201762.072988-p0mt7o"
+      },
+      "individuals": []
+    },
+    "red-bellied-woodpecker": {
+      "seen": 12,
+      "first": "2026-11-11T08:57:48-06:00",
+      "last": "2026-12-02T15:20:00-06:00",
+      "by_season": {"winter": 1, "spring": 0, "summer": 0, "fall": 11},
+      "hours": [0, 0, 0, 0, 0, 0, 1, 0, 4, 1, 0, 2, 0, 0, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0],
+      "tier_now": "common",
+      "secret": false,
+      "best": {
+        "photo": "media/demo/s/red-bellied-woodpecker-fd1_show.jpg",
+        "thumb": "media/demo/s/red-bellied-woodpecker-fd1_thumb.jpg",
+        "ts": "2026-11-20T08:37:38-06:00",
+        "sighting": "1795185458.243499-hm1lit"
+      },
+      "individuals": []
+    },
+    "carolina-wren": {
+      "seen": 11,
+      "first": "2026-11-22T07:55:12-06:00",
+      "last": "2026-12-02T14:07:26-06:00",
+      "by_season": {"winter": 6, "spring": 0, "summer": 0, "fall": 5},
+      "hours": [0, 0, 0, 0, 0, 0, 0, 4, 2, 0, 1, 0, 1, 0, 1, 0, 2, 0, 0, 0, 0, 0, 0, 0],
+      "tier_now": "common",
+      "secret": false,
+      "best": {
+        "photo": "media/demo/s/carolina-wren-ad1_show.jpg",
+        "thumb": "media/demo/s/carolina-wren-ad1_thumb.jpg",
+        "ts": "2026-11-27T07:34:41-06:00",
+        "sighting": "1795786481.306040-qoveco"
+      },
+      "individuals": []
+    },
+    "white-throated-sparrow": {
+      "seen": 8,
+      "first": "2026-11-11T09:30:09-06:00",
+      "last": "2026-12-02T12:44:30-06:00",
+      "by_season": {"winter": 1, "spring": 0, "summer": 0, "fall": 7},
+      "hours": [0, 0, 0, 0, 0, 0, 0, 3, 2, 1, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "tier_now": "common",
+      "secret": false,
+      "best": {
+        "photo": "media/demo/s/white-throated-sparrow-as1_show.jpg",
+        "thumb": "media/demo/s/white-throated-sparrow-as1_thumb.jpg",
+        "ts": "2026-11-25T07:40:30-06:00",
+        "sighting": "1795614030.995990-9pa73d"
+      },
+      "individuals": []
+    },
+    "american-robin": {
+      "seen": 8,
+      "first": "2026-11-12T07:24:43-06:00",
+      "last": "2026-11-30T14:22:21-06:00",
+      "by_season": {"winter": 0, "spring": 0, "summer": 0, "fall": 8},
+      "hours": [0, 0, 0, 0, 0, 0, 0, 2, 1, 0, 2, 0, 0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0],
+      "tier_now": "common",
+      "secret": false,
+      "best": {
+        "photo": "media/demo/s/american-robin-ad1_show.jpg",
+        "thumb": "media/demo/s/american-robin-ad1_thumb.jpg",
+        "ts": "2026-11-16T10:43:30-06:00",
+        "sighting": "1794847410.196673-b0othf"
+      },
+      "individuals": []
+    },
+    "european-starling": {
+      "seen": 7,
+      "first": "2026-11-13T15:35:48-06:00",
+      "last": "2026-12-01T14:36:51-06:00",
+      "by_season": {"winter": 1, "spring": 0, "summer": 0, "fall": 6},
+      "hours": [0, 0, 0, 0, 0, 0, 0, 2, 1, 0, 0, 0, 0, 1, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0],
+      "tier_now": "common",
+      "secret": false,
+      "best": {
+        "photo": "media/demo/s/european-starling-as1_show.jpg",
+        "thumb": "media/demo/s/european-starling-as1_thumb.jpg",
+        "ts": "2026-12-01T14:36:51-06:00",
+        "sighting": "1796157411.082579-wogbwc"
+      },
+      "individuals": []
+    },
+    "northern-flicker": {
+      "seen": 5,
+      "first": "2026-11-18T12:39:39-06:00",
+      "last": "2026-12-01T08:54:44-06:00",
+      "by_season": {"winter": 1, "spring": 0, "summer": 0, "fall": 4},
+      "hours": [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+      "tier_now": "common",
+      "secret": false,
+      "best": {
+        "photo": "media/demo/s/northern-flicker-ad1_show.jpg",
+        "thumb": "media/demo/s/northern-flicker-ad1_thumb.jpg",
+        "ts": "2026-11-18T12:39:39-06:00",
+        "sighting": "1795027179.939080-mx2r33"
+      },
+      "individuals": []
+    },
+    "virginia-opossum": {
+      "seen": 5,
+      "first": "2026-11-18T19:49:25-06:00",
+      "last": "2026-11-28T22:03:17-06:00",
+      "by_season": {"winter": 0, "spring": 0, "summer": 0, "fall": 5},
+      "hours": [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 2, 0],
+      "tier_now": "common",
+      "secret": false,
+      "best": {
+        "photo": "media/demo/s/virginia-opossum-an1_show.jpg",
+        "thumb": "media/demo/s/virginia-opossum-an1_thumb.jpg",
+        "ts": "2026-11-18T19:49:25-06:00",
+        "sighting": "1795052965.207456-ezjgr5"
+      },
+      "individuals": []
+    },
+    "hairy-woodpecker": {
+      "seen": 4,
+      "first": "2026-11-13T15:50:41-06:00",
+      "last": "2026-11-30T15:46:59-06:00",
+      "by_season": {"winter": 0, "spring": 0, "summer": 0, "fall": 4},
+      "hours": [0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0],
+      "tier_now": "uncommon",
+      "secret": false,
+      "best": {
+        "photo": "media/demo/s/hairy-woodpecker-md1_show.jpg",
+        "thumb": "media/demo/s/hairy-woodpecker-md1_thumb.jpg",
+        "ts": "2026-11-13T15:50:41-06:00",
+        "sighting": "1794606641.320877-k0tnqt"
+      },
+      "individuals": []
+    },
+    "eastern-fox-squirrel": {
+      "seen": 4,
+      "first": "2026-11-18T09:08:25-06:00",
+      "last": "2026-12-02T09:35:21-06:00",
+      "by_season": {"winter": 1, "spring": 0, "summer": 0, "fall": 3},
+      "hours": [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "tier_now": "common",
+      "secret": false,
+      "best": {
+        "photo": "media/demo/s/eastern-fox-squirrel-as1_show.jpg",
+        "thumb": "media/demo/s/eastern-fox-squirrel-as1_thumb.jpg",
+        "ts": "2026-12-02T09:35:21-06:00",
+        "sighting": "1796225721.555321-j4n4vb"
+      },
+      "individuals": []
+    },
+    "american-tree-sparrow": {
+      "seen": 3,
+      "first": "2026-11-14T14:49:14-06:00",
+      "last": "2026-11-29T08:36:40-06:00",
+      "by_season": {"winter": 0, "spring": 0, "summer": 0, "fall": 3},
+      "hours": [0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "tier_now": "uncommon",
+      "secret": false,
+      "best": {
+        "photo": "media/demo/s/american-tree-sparrow-ad1_show.jpg",
+        "thumb": "media/demo/s/american-tree-sparrow-ad1_thumb.jpg",
+        "ts": "2026-11-14T14:49:14-06:00",
+        "sighting": "1794689354.926534-f1ib9r"
+      },
+      "individuals": []
+    },
+    "red-breasted-nuthatch": {
+      "seen": 3,
+      "first": "2026-11-18T08:41:43-06:00",
+      "last": "2026-12-02T11:47:14-06:00",
+      "by_season": {"winter": 1, "spring": 0, "summer": 0, "fall": 2},
+      "hours": [0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "tier_now": "rare",
+      "secret": false,
+      "best": {
+        "photo": "media/demo/s/red-breasted-nuthatch-as1_show.jpg",
+        "thumb": "media/demo/s/red-breasted-nuthatch-as1_thumb.jpg",
+        "ts": "2026-12-02T11:47:14-06:00",
+        "sighting": "1796233634.024232-vymmjg"
+      },
+      "individuals": []
+    },
+    "harriss-sparrow": {
+      "seen": 3,
+      "first": "2026-11-19T15:12:45-06:00",
+      "last": "2026-12-01T08:55:53-06:00",
+      "by_season": {"winter": 1, "spring": 0, "summer": 0, "fall": 2},
+      "hours": [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+      "tier_now": "rare",
+      "secret": false,
+      "best": {
+        "photo": "media/demo/s/harriss-sparrow-ad1_show.jpg",
+        "thumb": "media/demo/s/harriss-sparrow-ad1_thumb.jpg",
+        "ts": "2026-11-29T14:30:23-06:00",
+        "sighting": "1795984223.303614-e8zhkf"
+      },
+      "individuals": []
+    },
+    "song-sparrow": {
+      "seen": 3,
+      "first": "2026-11-20T12:51:47-06:00",
+      "last": "2026-11-27T11:28:07-06:00",
+      "by_season": {"winter": 0, "spring": 0, "summer": 0, "fall": 3},
+      "hours": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "tier_now": "uncommon",
+      "secret": false,
+      "best": {
+        "photo": "media/demo/s/song-sparrow-ad1_show.jpg",
+        "thumb": "media/demo/s/song-sparrow-ad1_thumb.jpg",
+        "ts": "2026-11-20T12:51:47-06:00",
+        "sighting": "1795200707.704521-4sru23"
+      },
+      "individuals": []
+    },
+    "pine-siskin": {
+      "seen": 3,
+      "first": "2026-11-28T09:47:42-06:00",
+      "last": "2026-12-02T10:31:03-06:00",
+      "by_season": {"winter": 2, "spring": 0, "summer": 0, "fall": 1},
+      "hours": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "tier_now": "legendary",
+      "secret": false,
+      "best": {
+        "photo": "media/demo/s/pine-siskin-as1_show.jpg",
+        "thumb": "media/demo/s/pine-siskin-as1_thumb.jpg",
+        "ts": "2026-12-01T11:02:56-06:00",
+        "sighting": "1796144576.574377-9tywfy"
+      },
+      "individuals": []
+    },
+    "raccoon": {
+      "seen": 2,
+      "first": "2026-11-11T05:54:15-06:00",
+      "last": "2026-11-30T00:32:59-06:00",
+      "by_season": {"winter": 0, "spring": 0, "summer": 0, "fall": 2},
+      "hours": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "tier_now": "uncommon",
+      "secret": false,
+      "best": {
+        "photo": "media/demo/s/raccoon-an1_show.jpg",
+        "thumb": "media/demo/s/raccoon-an1_thumb.jpg",
+        "ts": "2026-11-30T00:32:59-06:00",
+        "sighting": "1796020379.366029-ja879y"
+      },
+      "individuals": []
+    },
+    "domestic-cat": {
+      "seen": 2,
+      "first": "2026-11-14T13:30:08-06:00",
+      "last": "2026-11-21T13:34:14-06:00",
+      "by_season": {"winter": 0, "spring": 0, "summer": 0, "fall": 2},
+      "hours": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "tier_now": "common",
+      "secret": false,
+      "best": {
+        "photo": "media/demo/s/domestic-cat-ad1_show.jpg",
+        "thumb": "media/demo/s/domestic-cat-ad1_thumb.jpg",
+        "ts": "2026-11-21T13:34:14-06:00",
+        "sighting": "1795289654.491244-xbiovp"
+      },
+      "individuals": []
+    },
+    "coopers-hawk": {
+      "seen": 2,
+      "first": "2026-11-21T10:05:55-06:00",
+      "last": "2026-12-01T13:20:31-06:00",
+      "by_season": {"winter": 1, "spring": 0, "summer": 0, "fall": 1},
+      "hours": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "tier_now": "uncommon",
+      "secret": false,
+      "best": {
+        "photo": "media/demo/s/coopers-hawk-ad1_show.jpg",
+        "thumb": "media/demo/s/coopers-hawk-ad1_thumb.jpg",
+        "ts": "2026-11-21T10:05:55-06:00",
+        "sighting": "1795277155.601680-jqbwnk"
+      },
+      "individuals": []
+    },
+    "unknown-bird": {
+      "seen": 2,
+      "first": "2026-11-26T12:36:04-06:00",
+      "last": "2026-12-02T11:16:15-06:00",
+      "by_season": {"winter": 1, "spring": 0, "summer": 0, "fall": 1},
+      "hours": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "tier_now": "common",
+      "secret": false,
+      "best": {
+        "photo": "media/demo/s/unknown-bird-as1_show.jpg",
+        "thumb": "media/demo/s/unknown-bird-as1_thumb.jpg",
+        "ts": "2026-11-26T12:36:04-06:00",
+        "sighting": "1795718164.839699-3g28e0"
+      },
+      "individuals": []
+    },
+    "evening-grosbeak": {
+      "seen": 2,
+      "first": "2026-12-01T10:14:37-06:00",
+      "last": "2026-12-02T09:02:11-06:00",
+      "by_season": {"winter": 2, "spring": 0, "summer": 0, "fall": 0},
+      "hours": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "tier_now": "secret",
+      "secret": true,
+      "best": {
+        "photo": "media/demo/s/evening-grosbeak-ms1_show.jpg",
+        "thumb": "media/demo/s/evening-grosbeak-ms1_thumb.jpg",
+        "ts": "2026-12-02T09:02:11-06:00",
+        "sighting": "1796223731.796283-0eyipj"
+      },
+      "individuals": []
+    },
+    "rose-breasted-grosbeak": {
+      "seen": 1,
+      "first": "2026-12-01T10:52:13-06:00",
+      "last": "2026-12-01T10:52:13-06:00",
+      "by_season": {"winter": 1, "spring": 0, "summer": 0, "fall": 0},
+      "hours": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "tier_now": "secret",
+      "secret": true,
+      "best": {
+        "photo": "media/demo/s/rose-breasted-grosbeak-ms1_show.jpg",
+        "thumb": "media/demo/s/rose-breasted-grosbeak-ms1_thumb.jpg",
+        "ts": "2026-12-01T10:52:13-06:00",
+        "sighting": "1796143933.758040-2kw4pq"
+      },
+      "individuals": []
+    },
+    "eastern-bluebird": {
+      "seen": 1,
+      "first": "2026-12-02T09:38:46-06:00",
+      "last": "2026-12-02T09:38:46-06:00",
+      "by_season": {"winter": 1, "spring": 0, "summer": 0, "fall": 0},
+      "hours": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "tier_now": "common",
+      "secret": false,
+      "best": {
+        "photo": "media/demo/s/eastern-bluebird-ms1_show.jpg",
+        "thumb": "media/demo/s/eastern-bluebird-ms1_thumb.jpg",
+        "ts": "2026-12-02T09:38:46-06:00",
+        "sighting": "1796225926.440339-otyxu5"
+      },
+      "individuals": []
+    },
+    "unknown-critter": {
+      "seen": 1,
+      "first": "2026-12-02T14:05:49-06:00",
+      "last": "2026-12-02T14:05:49-06:00",
+      "by_season": {"winter": 1, "spring": 0, "summer": 0, "fall": 0},
+      "hours": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "tier_now": "common",
+      "secret": false,
+      "best": {
+        "photo": "media/demo/s/unknown-critter-as1_show.jpg",
+        "thumb": "media/demo/s/unknown-critter-as1_thumb.jpg",
+        "ts": "2026-12-02T14:05:49-06:00",
+        "sighting": "1796241949.094998-34boh2"
+      },
+      "individuals": []
+    }
+  }
+}

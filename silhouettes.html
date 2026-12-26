@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>silhouettes · windowsill</title>
+  <meta name="description" content="every shadow shape windowsill uses for visitors that haven't been spotted yet">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#F6E6CF">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Pixelify+Sans:wght@400..700&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+
+<!--
+  silhouettes.html: every shape in assets/silhouettes/, drawn the way the logbook shows visitors
+  not spotted yet: a 1-bit pixel mask at 24 ap (pixelSilhouette in ui.js). The list comes from
+  assets/silhouettes/index.json, so a new shape needs its SVG plus one line there.
+  The shapes come 24 to a page (pager in ui.js), so the page stays short on a phone.
+  ?group=bird or ?group=critter picks the filter.
+-->
+<body data-page="silhouettes">
+  <header data-chrome></header>
+
+  <main id="main" class="page">
+    <div class="title-row">
+      <h1 class="floating-title">silhouettes</h1>
+      <span class="hud" id="count" hidden></span>
+    </div>
+
+    <div class="cols is-main-side">
+      <section class="stack" aria-label="every silhouette" id="shapes">
+        <noscript><p class="panel">this list is read from assets/silhouettes/index.json, so it needs javascript.</p></noscript>
+      </section>
+
+      <section class="panel" aria-labelledby="using">
+        <h2 id="using">using one</h2>
+        <div class="stack">
+          <p>tap a shape to copy its key. species pick theirs with <code>shape</code> in species.json.</p>
+          <pre><code>pixelSilhouette('owl', { label: 'not spotted yet: snowy owl' })</code></pre>
+          <pre><code>&lt;span data-silhouette="owl"&gt;&lt;/span&gt;</code></pre>
+          <hr class="divider">
+          <p>unknown birds use <code>songbird</code>, unknown critters <code>critter</code>.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer data-chrome></footer>
+
+  <script type="module">
+    import { mountChrome, el, rootURL } from './assets/js/core.js';
+    import { toggleGroup, slot, slotGrid, toast, trayFrame, outlined, pager } from './assets/js/ui.js';
+
+    mountChrome({ active: 'silhouettes', site: {}, today: false });
+
+    const box = document.getElementById('shapes');
+    let shapes = [];
+    try {
+      const res = await fetch(rootURL('assets/silhouettes/index.json'), { cache: 'no-cache' });
+      shapes = (await res.json()).shapes || [];
+    } catch {
+      box.append(el('p', { class: 'panel' }, "the shape list (assets/silhouettes/index.json) didn't load."));
+    }
+
+    // tap a slot: copy its key
+    async function copyKey(key) {
+      try {
+        await navigator.clipboard.writeText(key);
+        toast(`copied ${key}`);
+      } catch {
+        toast(`key: ${key}`);
+      }
+    }
+
+    const params = new URLSearchParams(location.search);
+    let group = ['bird', 'critter'].includes(params.get('group')) ? params.get('group') : 'all';
+    const grid = el('div');
+    const count = document.getElementById('count');
+
+    const PER_PAGE = 24;
+    function draw() {
+      const list = shapes.filter((s) => group === 'all' || s.group === group);
+      const pages = [];
+      for (let i = 0; i < list.length; i += PER_PAGE) {
+        pages.push(slotGrid(list.slice(i, i + PER_PAGE).map((s) => slot({
+          name: s.shape,
+          shape: s.shape,
+          label: `${s.shape}, a ${s.group} shape: copy the key`,
+          onClick: () => copyKey(s.shape),
+        })), { label: `${group === 'all' ? 'every' : group} silhouette, page ${pages.length + 1}` }));
+      }
+      grid.replaceChildren(pager(pages, { label: 'silhouette pages' }));
+      count.replaceChildren(outlined(`${list.length} shapes`));
+      count.hidden = !shapes.length;
+    }
+
+    if (shapes.length) {
+      const filter = toggleGroup([
+        { key: 'all', label: 'all' }, { key: 'bird', label: 'birds' }, { key: 'critter', label: 'critters' },
+      ], {
+        selected: group,
+        label: 'which shapes',
+        onChange: (k) => {
+          group = k;
+          const url = new URL(location.href);
+          if (k === 'all') url.searchParams.delete('group');
+          else url.searchParams.set('group', k);
+          history.replaceState(null, '', url);
+          draw();
+        },
+      });
+      box.append(trayFrame({ head: filter }, grid));
+      draw();
+    }
+  </script>
+</body>
+</html>
