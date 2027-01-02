@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>real-sky kit · windowsill</title>
+  <meta name="description" content="the window's sky as data for your own pages and games">
+  <meta name="theme-color" content="#F6E6CF">
+  <meta name="color-scheme" content="only light">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Pixelify+Sans:wght@400..700&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/pages/kit.css">
+  <link rel="modulepreload" href="assets/js/core.js">
+  <link rel="modulepreload" href="assets/js/ui.js">
+  <link rel="modulepreload" href="assets/img/px/sprites.js">
+</head>
+<body data-page="kit">
+  <header data-chrome></header>
+
+  <main id="main" class="page">
+    <div class="title-row">
+      <h1 class="floating-title">real-sky kit</h1>
+    </div>
+    <section class="panel" id="did-not-load" hidden>
+      <div class="empty">
+        <img class="spr" src="assets/img/px/sleepy-bird.png" alt="" aria-hidden="true" width="32" height="28" style="--w: 32; --h: 28" loading="lazy" draggable="false" onerror="this.style.opacity = 0">
+        <div class="empty-text">
+          <p>this page did not load. try again soon.</p>
+          <a class="btn btn-secondary" href=""><span class="lbl">try again</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- phone: the sky, its lines, then the folder. From 900px (and on a phone held sideways)
+         the sky and its lines on the left, the folder on the right -->
+    <div class="cols is-main-side kit-cols">
+      <div class="stack is-loose" id="kit-side">
+        <!-- pages/kit.js draws the sky in the room (a canvas, 1 canvas pixel = 1 art pixel) with
+             today's visitors on the sill, and hangs the time on the plaque. A div, as the kit's
+             emptyFrame: the room is the picture (role img, its words say the time too), and a
+             figure would take the hidden plaque's time as its name -->
+        <div class="photo-frame has-room kit-scene" data-visual>
+          <div class="kit-room" id="kit-room"></div>
+        </div>
+        <section class="panel kit-lines" aria-label="the feed">
+          <p class="kit-status" id="kit-status" tabindex="-1" hidden></p>
+          <p>a free feed of the sky over the window, about every 15&nbsp;minutes.</p>
+          <noscript><p>the sky picture and the copy buttons need javascript.</p></noscript>
+        </section>
+      </div>
+
+      <!-- kit.css shows only "use it" here until kit.js has put the three sections into folder
+           tabs (no jump on a slow phone). Without JavaScript, or when the build fails
+           (.kit-flat), all three show one after another. The addresses in the code are the
+           site's own: kit.js writes them out in full from this page's address. No line of code
+           is longer than 27 characters, so on a 360px phone the code never breaks inside a
+           word (the long address breaks after a slash, kit.js) -->
+      <div id="kit-book" class="stack is-loose">
+        <section id="use" class="panel kit-section" aria-labelledby="kit-use-title">
+          <h2 id="kit-use-title">use it</h2>
+          <ol class="kit-steps">
+            <li>
+              <p>put the script in your page.</p>
+              <pre data-kit-code="the script tag"><code>&lt;script
+  src="kit/window-sky.js"&gt;
+&lt;/script&gt;</code></pre>
+            </li>
+            <li>
+              <p>paint with the sky's&nbsp;colours.</p>
+              <pre data-kit-code="the paint code"><code>&lt;script&gt;
+  WindowSky.apply();
+&lt;/script&gt;
+&lt;style&gt;
+  body { background:
+    linear-gradient(
+      var(--sky-top),
+      var(--sky-bottom)); }
+&lt;/style&gt;</code></pre>
+            </li>
+            <li>
+              <p>or follow it in a game. it checks every 5&nbsp;minutes.</p>
+              <pre data-kit-code="the game code"><code>WindowSky.watch((now) =&gt; {
+  game.setSky(now.sky);
+  const saw = now.changes
+    .includes('visitor');
+  if (saw) game.addBird();
+});</code></pre>
+            </li>
+          </ol>
+        </section>
+
+        <section id="fields" class="panel kit-section" aria-labelledby="kit-fields-title">
+          <h2 id="kit-fields-title">fields</h2>
+          <!-- kit.js puts the live value beside each name. A name may break after its dot (one
+               with no dot after its underscore): <wbr>, so a copied name stays whole. kit.css.
+               A value's short last word keeps to the word before it (a no-break space) -->
+          <dl class="pairs kit-fields" id="kit-fields">
+            <dt><code>sky.<wbr>top</code></dt><dd data-field="sky.top">top colour in&nbsp;#rrggbb</dd>
+            <dt><code>sky.<wbr>bottom</code></dt><dd data-field="sky.bottom">bottom colour</dd>
+            <dt><code>phase</code></dt><dd data-field="phase">night, twilight or&nbsp;day</dd>
+            <dt><code>colours</code></dt><dd data-field="colours">feed, or model when it is old</dd>
+            <dt><code>weather.<wbr>temp_f</code></dt><dd data-field="weather.temp_f">temperature in&nbsp;fahrenheit</dd>
+            <dt><code>weather.<wbr>text</code></dt><dd data-field="weather.text">the weather in&nbsp;words</dd>
+            <dt><code>weather.<wbr>snowing</code></dt><dd data-field="weather.snowing">true or false</dd>
+            <dt><code>last_<wbr>visitor</code></dt><dd data-field="last_visitor">the newest visitor, or null</dd>
+            <dt><code>today.<wbr>visitors</code></dt><dd data-field="today.visitors">visitors today</dd>
+            <dt><code>age_<wbr>min</code></dt><dd data-field="age_min">minutes old</dd>
+          </dl>
+        </section>
+
+        <section id="rules" class="panel kit-section" aria-labelledby="kit-rules-title">
+          <h2 id="kit-rules-title">rules</h2>
+          <!-- each rule's words in a <p> (as about's sources): 1-bit text, no lone last word (a
+               no-break space holds the last two words together where text-wrap: pretty is not
+               there yet: firefox, safari before 26) -->
+          <ul class="kit-rules">
+            <li><p>read it at most every 5&nbsp;minutes.</p></li>
+            <li><p>weather data by <a class="kit-nowrap" href="https://open-meteo.com/">open-meteo.com</a>. credit them&nbsp;too.</p></li>
+            <li><p>no updates from 3 to 5&nbsp;am.</p></li>
+            <li><p>the live view is not part of the&nbsp;feed.</p></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer data-chrome></footer>
+
+  <!-- a module that never arrives (a dropped connection) leaves all three sections showing -->
+  <script>
+    /* the page's scripts failed (one did not arrive, this browser cannot read them, or one
+       stopped while it ran): the "did not load" panel instead of a bare title. mountChrome()
+       removes the panel once the scripts have run. Safari says nothing when a script stops
+       while it runs, so the panel also shows if they still have not run 5 s after load (load
+       waits for the scripts to arrive). */
+    function wsDidNotLoad() {
+      var p = document.getElementById('did-not-load');
+      if (!p) return;
+      p.hidden = false;
+      document.getElementById('kit-book').classList.add('kit-flat');   // the kit: all three sections
+      document.getElementById('kit-side').hidden = true;               // in one column, without the
+      document.querySelector('.kit-cols').classList.add('kit-dnl');    // sky's empty frame or its lines
+    }
+    addEventListener('error', wsDidNotLoad);
+    addEventListener('load', function () { setTimeout(wsDidNotLoad, 5000); });
+  </script>
+  <script nomodule>wsDidNotLoad();</script>
+  <script type="module" src="assets/js/pages/kit.js" onerror="wsDidNotLoad()"></script>
+</body>
+</html>

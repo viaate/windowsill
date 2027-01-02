@@ -1,0 +1,270 @@
+{
+  "generated": "2026-12-02T15:42:00-06:00",
+  "demo": true,
+  "year": 2026,
+  "start_date": "2026-10-31",
+  "year_image": "media/demo/sky/year-2026.png",
+  "days": [
+    {
+      "date": "2026-10-31",
+      "slitscan": "media/demo/sky/slit/2026-10-31.jpg",
+      "timeslice": "media/demo/sky/slice/2026-10-31.jpg",
+      "sunrise": "2026-10-31T07:45:00-05:00",
+      "sunset": "2026-10-31T18:19:00-05:00",
+      "avg": "#b6bdc9"
+    },
+    {
+      "date": "2026-11-01",
+      "slitscan": "media/demo/sky/slit/2026-11-01.jpg",
+      "timeslice": "media/demo/sky/slice/2026-11-01.jpg",
+      "sunrise": "2026-11-01T06:46:00-06:00",
+      "sunset": "2026-11-01T17:18:00-06:00",
+      "avg": "#bdc0c6"
+    },
+    {
+      "date": "2026-11-02",
+      "slitscan": "media/demo/sky/slit/2026-11-02.jpg",
+      "timeslice": "media/demo/sky/slice/2026-11-02.jpg",
+      "sunrise": "2026-11-02T06:48:00-06:00",
+      "sunset": "2026-11-02T17:17:00-06:00",
+      "avg": "#b6bdc9"
+    },
+    {
+      "date": "2026-11-03",
+      "slitscan": "media/demo/sky/slit/2026-11-03.jpg",
+      "timeslice": "media/demo/sky/slice/2026-11-03.jpg",
+      "sunrise": "2026-11-03T06:49:00-06:00",
+      "sunset": "2026-11-03T17:16:00-06:00",
+      "avg": "#97b1d9"
+    },
+    {
+      "date": "2026-11-04",
+      "slitscan": "media/demo/sky/slit/2026-11-04.jpg",
+      "timeslice": "media/demo/sky/slice/2026-11-04.jpg",
+      "sunrise": "2026-11-04T06:50:00-06:00",
+      "sunset": "2026-11-04T17:14:00-06:00",
+      "avg": "#bdc0c6"
+    },
+    {
+      "date": "2026-11-05",
+      "slitscan": "media/demo/sky/slit/2026-11-05.jpg",
+      "timeslice": "media/demo/sky/slice/2026-11-05.jpg",
+      "sunrise": "2026-11-05T06:51:00-06:00",
+      "sunset": "2026-11-05T17:13:00-06:00",
+      "avg": "#abb9cf"
+    },
+    {
+      "date": "2026-11-06",
+      "slitscan": "media/demo/sky/slit/2026-11-06.jpg",
+      "timeslice": "media/demo/sky/slice/2026-11-06.jpg",
+      "sunrise": "2026-11-06T06:52:00-06:00",
+      "sunset": "2026-11-06T17:12:00-06:00",
+      "avg": "#a6b7d1"
+    },
+    {
+      "date": "2026-11-07",
+      "slitscan": "media/demo/sky/slit/2026-11-07.jpg",
+      "timeslice": "media/demo/sky/slice/2026-11-07.jpg",
+      "sunrise": "2026-11-07T06:53:00-06:00",
+      "sunset": "2026-11-07T17:11:00-06:00",
+      "avg": "#b6bdc8"
+    },
+    {
+      "date": "2026-11-08",
+      "slitscan": "media/demo/sky/slit/2026-11-08.jpg",
+      "timeslice": "media/demo/sky/slice/2026-11-08.jpg",
+      "sunrise": "2026-11-08T06:54:00-06:00",
+      "sunset": "2026-11-08T17:10:00-06:00",
+      "avg": "#98b2d8"
+    },
+    {
+      "date": "2026-11-09",
+      "slitscan": "media/demo/sky/slit/2026-11-09.jpg",
+      "timeslice": "media/demo/sky/slice/2026-11-09.jpg",
+      "sunrise": "2026-11-09T06:55:00-06:00",
+      "sunset": "2026-11-09T17:09:00-06:00",
+      "avg": "#bdc0c5"
+    },
+    {
+      "date": "2026-11-10",
+      "slitscan": "media/demo/sky/slit/2026-11-10.jpg",
+      "timeslice": "media/demo/sky/slice/2026-11-10.jpg",
+      "sunrise": "2026-11-10T06:56:00-06:00",
+      "sunset": "2026-11-10T17:09:00-06:00",
+      "avg": "#bdc0c5"
+    },
+    {
+      "date": "2026-11-11",
+      "slitscan": "media/demo/sky/slit/2026-11-11.jpg",
+      "timeslice": "media/demo/sky/slice/2026-11-11.jpg",
+      "sunrise": "2026-11-11T06:58:00-06:00",
+      "sunset": "2026-11-11T17:08:00-06:00",
+      "avg": "#abb9cf"
+    },
+    {
+      "date": "2026-11-12",
+      "slitscan": "media/demo/sky/slit/2026-11-12.jpg",
+      "timeslice": "media/demo/sky/slice/2026-11-12.jpg",
+      "sunrise": "2026-11-12T06:59:00-06:00",
+      "sunset": "2026-11-12T17:07:00-06:00",
+      "avg": "#bcbfc5"
+    },
+    {
+      "date": "2026-11-13",
+      "slitscan": "media/demo/sky/slit/2026-11-13.jpg",
+      "timeslice": "media/demo/sky/slice/2026-11-13.jpg",
+      "sunrise": "2026-11-13T07:00:00-06:00",
+      "sunset": "2026-11-13T17:06:00-06:00",
+      "avg": "#a3b6d2"
+    },
+    {
+      "date": "2026-11-14",
+      "slitscan": "media/demo/sky/slit/2026-11-14.jpg",
+      "timeslice": "media/demo/sky/slice/2026-11-14.jpg",
+      "sunrise": "2026-11-14T07:01:00-06:00",
+      "sunset": "2026-11-14T17:05:00-06:00",
+      "avg": "#bdc0c6"
+    },
+    {
+      "date": "2026-11-15",
+      "slitscan": "media/demo/sky/slit/2026-11-15.jpg",
+      "timeslice": "media/demo/sky/slice/2026-11-15.jpg",
+      "sunrise": "2026-11-15T07:02:00-06:00",
+      "sunset": "2026-11-15T17:04:00-06:00",
+      "avg": "#a7b7d0"
+    },
+    {
+      "date": "2026-11-16",
+      "slitscan": "media/demo/sky/slit/2026-11-16.jpg",
+      "timeslice": "media/demo/sky/slice/2026-11-16.jpg",
+      "sunrise": "2026-11-16T07:03:00-06:00",
+      "sunset": "2026-11-16T17:04:00-06:00",
+      "avg": "#9fb4d5"
+    },
+    {
+      "date": "2026-11-17",
+      "slitscan": "media/demo/sky/slit/2026-11-17.jpg",
+      "timeslice": "media/demo/sky/slice/2026-11-17.jpg",
+      "sunrise": "2026-11-17T07:04:00-06:00",
+      "sunset": "2026-11-17T17:03:00-06:00",
+      "avg": "#bcbfc5"
+    },
+    {
+      "date": "2026-11-18",
+      "slitscan": "media/demo/sky/slit/2026-11-18.jpg",
+      "timeslice": "media/demo/sky/slice/2026-11-18.jpg",
+      "sunrise": "2026-11-18T07:05:00-06:00",
+      "sunset": "2026-11-18T17:02:00-06:00",
+      "avg": "#9eb4d5"
+    },
+    {
+      "date": "2026-11-19",
+      "slitscan": "media/demo/sky/slit/2026-11-19.jpg",
+      "timeslice": "media/demo/sky/slice/2026-11-19.jpg",
+      "sunrise": "2026-11-19T07:06:00-06:00",
+      "sunset": "2026-11-19T17:02:00-06:00",
+      "avg": "#b7bdc7"
+    },
+    {
+      "date": "2026-11-20",
+      "slitscan": "media/demo/sky/slit/2026-11-20.jpg",
+      "timeslice": "media/demo/sky/slice/2026-11-20.jpg",
+      "sunrise": "2026-11-20T07:08:00-06:00",
+      "sunset": "2026-11-20T17:01:00-06:00",
+      "avg": "#bcbfc5"
+    },
+    {
+      "date": "2026-11-21",
+      "slitscan": "media/demo/sky/slit/2026-11-21.jpg",
+      "timeslice": "media/demo/sky/slice/2026-11-21.jpg",
+      "sunrise": "2026-11-21T07:09:00-06:00",
+      "sunset": "2026-11-21T17:00:00-06:00",
+      "avg": "#b9bdc6"
+    },
+    {
+      "date": "2026-11-22",
+      "slitscan": "media/demo/sky/slit/2026-11-22.jpg",
+      "timeslice": "media/demo/sky/slice/2026-11-22.jpg",
+      "sunrise": "2026-11-22T07:10:00-06:00",
+      "sunset": "2026-11-22T17:00:00-06:00",
+      "avg": "#a5b7d1"
+    },
+    {
+      "date": "2026-11-23",
+      "slitscan": "media/demo/sky/slit/2026-11-23.jpg",
+      "timeslice": "media/demo/sky/slice/2026-11-23.jpg",
+      "sunrise": "2026-11-23T07:11:00-06:00",
+      "sunset": "2026-11-23T16:59:00-06:00",
+      "avg": "#9cb3d6"
+    },
+    {
+      "date": "2026-11-24",
+      "slitscan": "media/demo/sky/slit/2026-11-24.jpg",
+      "timeslice": "media/demo/sky/slice/2026-11-24.jpg",
+      "sunrise": "2026-11-24T07:12:00-06:00",
+      "sunset": "2026-11-24T16:59:00-06:00",
+      "avg": "#9ab2d7"
+    },
+    {
+      "date": "2026-11-25",
+      "slitscan": "media/demo/sky/slit/2026-11-25.jpg",
+      "timeslice": "media/demo/sky/slice/2026-11-25.jpg",
+      "sunrise": "2026-11-25T07:13:00-06:00",
+      "sunset": "2026-11-25T16:58:00-06:00",
+      "avg": "#bcbfc6"
+    },
+    {
+      "date": "2026-11-26",
+      "slitscan": "media/demo/sky/slit/2026-11-26.jpg",
+      "timeslice": "media/demo/sky/slice/2026-11-26.jpg",
+      "sunrise": "2026-11-26T07:14:00-06:00",
+      "sunset": "2026-11-26T16:58:00-06:00",
+      "avg": "#9ab2d7"
+    },
+    {
+      "date": "2026-11-27",
+      "slitscan": "media/demo/sky/slit/2026-11-27.jpg",
+      "timeslice": "media/demo/sky/slice/2026-11-27.jpg",
+      "sunrise": "2026-11-27T07:15:00-06:00",
+      "sunset": "2026-11-27T16:58:00-06:00",
+      "avg": "#9db3d5"
+    },
+    {
+      "date": "2026-11-28",
+      "slitscan": "media/demo/sky/slit/2026-11-28.jpg",
+      "timeslice": "media/demo/sky/slice/2026-11-28.jpg",
+      "sunrise": "2026-11-28T07:16:00-06:00",
+      "sunset": "2026-11-28T16:57:00-06:00",
+      "avg": "#9cb3d6"
+    },
+    {
+      "date": "2026-11-29",
+      "slitscan": "media/demo/sky/slit/2026-11-29.jpg",
+      "timeslice": "media/demo/sky/slice/2026-11-29.jpg",
+      "sunrise": "2026-11-29T07:17:00-06:00",
+      "sunset": "2026-11-29T16:57:00-06:00",
+      "avg": "#97b2d8"
+    },
+    {
+      "date": "2026-11-30",
+      "slitscan": "media/demo/sky/slit/2026-11-30.jpg",
+      "timeslice": "media/demo/sky/slice/2026-11-30.jpg",
+      "sunrise": "2026-11-30T07:18:00-06:00",
+      "sunset": "2026-11-30T16:57:00-06:00",
+      "avg": "#b7bcc6"
+    },
+    {
+      "date": "2026-12-01",
+      "slitscan": "media/demo/sky/slit/2026-12-01.jpg",
+      "timeslice": "media/demo/sky/slice/2026-12-01.jpg",
+      "sunrise": "2026-12-01T07:19:00-06:00",
+      "sunset": "2026-12-01T16:57:00-06:00",
+      "avg": "#c0c3c9"
+    }
+  ],
+  "today": {
+    "date": "2026-12-02",
+    "slitscan_partial": "media/demo/sky/slit/today.jpg",
+    "updated": "2026-12-02T15:42:00-06:00"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "generated": "2026-12-02T15:42:00-06:00",
+  "demo": true,
+  "sky": {"top": "#7599ca", "bottom": "#cdd1da", "brightness": 0.7},
+  "sun": {
+    "altitude": 11.0,
+    "azimuth": 229.4,
+    "is_day": true,
+    "sunrise": "2026-12-02T07:20:00-06:00",
+    "sunset": "2026-12-02T16:56:00-06:00"
+  },
+  "weather": {
+    "temp_c": 2.7,
+    "temp_f": 36.9,
+    "code": 2,
+    "text": "Partly cloudy",
+    "snowing": false,
+    "cloud_cover": 39,
+    "wind_kmh": 13.8,
+    "observed": "2026-12-02T15:30:00-06:00"
+  },
+  "last_visitor": {
+    "species": "american-goldfinch",
+    "name": "American Goldfinch",
+    "ts": "2026-12-02T15:35:27-06:00",
+    "thumb": "media/demo/s/american-goldfinch-as1_thumb.jpg",
+    "individual": "Butterscotch"
+  },
+  "today": {
+    "visitors": 27,
+    "species": [
+      "northern-cardinal",
+      "carolina-wren",
+      "eastern-gray-squirrel",
+      "tufted-titmouse",
+      "dark-eyed-junco",
+      "house-finch",
+      "evening-grosbeak",
+      "eastern-fox-squirrel",
+      "eastern-bluebird",
+      "pine-siskin",
+      "unknown-bird",
+      "red-breasted-nuthatch",
+      "white-throated-sparrow",
+      "blue-jay",
+      "black-capped-chickadee",
+      "unknown-critter",
+      "downy-woodpecker",
+      "white-breasted-nuthatch",
+      "red-bellied-woodpecker",
+      "american-goldfinch"
+    ]
+  }
+}

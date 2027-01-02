@@ -1,0 +1,19 @@
+{
+  "name": "windowsill",
+  "short_name": "windowsill",
+  "description": "a logbook of every visitor to one window in kansas city",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F6E6CF",
+  "theme_color": "#F6E6CF",
+  "lang": "en-US",
+  "categories": ["education", "lifestyle"],
+  "icons": [
+    { "src": "favicon.png", "sizes": "32x32", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

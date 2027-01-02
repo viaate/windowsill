@@ -1,0 +1,183 @@
+/* windowsill · pages/kit.css (kit.html): the real-sky kit page's own layout. Kit tokens and whole
+   art pixels only; the sky's own colours are drawn on its canvas and in the field swatches
+   ([data-visual]). Every box is the kit's (photo frame, panel, folder, code block, pairs). */
+
+/* a phone held sideways: the sky's column is as wide as lets its whole 16:9 room show */
+.kit-cols { --main-ratio: 16 / 9; }
+/* from 900px the sky and the folder share the row evenly (not the kit's 3 : 2), so the code in
+   the folder has room for whole lines and the page stays short. A short, wide screen keeps the
+   kit's sideways rule above */
+@media (min-width: 900px) and (min-height: 541px) {
+  .cols.kit-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+/* Until kit.js has put the three sections into folder tabs, only "use it" shows, so a slow phone
+   never sees the other two jump into a tab. Without JavaScript all three show (scripting: none),
+   and so they do when the build fails (.kit-flat). Once built, they live in the folder and this
+   stops matching. */
+@media (scripting: enabled) {
+  #kit-book:not(.kit-flat) > :is(#fields, #rules) { display: none; }
+}
+/* Without the scripts there is no picture to show: no empty frame either, and the words take the
+   page's whole width (the code then wraps less). When the scripts fail, kit.html hides the sky's
+   whole column (its lines say nothing without it) and adds .kit-dnl; kit.js undoes both if they
+   run after all. */
+@media (scripting: none) {
+  .kit-scene { display: none; }
+  .cols.kit-cols { grid-template-columns: minmax(0, 1fr); }
+}
+.cols.kit-cols.kit-dnl { grid-template-columns: minmax(0, 1fr); }
+/* ...and from 900px the three sections, the page's whole width to themselves, take two columns:
+   "use it" on the left, the fields with the rules right under them on the right (the 1fr row
+   takes what "use it" needs beyond them). Not when only the folder failed: the sky keeps its
+   half and the sections stay one under another in theirs */
+@media (min-width: 900px) and (min-height: 541px) {
+  .kit-dnl > #kit-book.kit-flat {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    align-items: start;
+  }
+  .kit-dnl > #kit-book.kit-flat > #use { grid-row: span 2; }
+}
+@media (scripting: none) and (min-width: 900px) and (min-height: 541px) {
+  #kit-book {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    align-items: start;
+  }
+  #kit-book > #use { grid-row: span 2; }
+}
+
+/* the room: one 16:9 box in every state. kit.js sizes the canvas in whole art pixels from its top
+   left corner; what is left of a pixel at the right and bottom edges is cut off */
+.kit-room {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--cream-hi);
+}
+.kit-room > canvas { position: absolute; left: 0; top: 0; display: block; }
+
+/* today's visitors on the sill and the "+14" after them, placed by kit.js in whole art pixels.
+   Now and then each hops 1 art pixel, twice (whole pixels, steps): still under reduced motion */
+.kit-room > .kit-bird,
+.kit-room > .kit-more {
+  position: absolute;
+  left: calc(var(--x, 0) * var(--px));
+  top: calc(var(--y, 0) * var(--px));
+  right: auto;
+  bottom: auto;
+}
+.kit-room > .kit-bird { animation: kit-hop var(--t, 3.2s) steps(1, jump-end) var(--d, 0s) infinite; }
+.kit-room > .kit-bird.is-flipped { scale: -1 1; }   /* a mirror image: some face the other way */
+@keyframes kit-hop {
+  0%, 88%, 95%, 100% { transform: none; }
+  85%, 92% { transform: translateY(calc(-1 * var(--px))); }
+}
+
+/* without JavaScript: its line sits under the feed's as a paragraph of its own (p + p) */
+.kit-lines > noscript > p { margin-top: calc(3 * var(--px)); }
+
+/* the line under the sky gets the focus when its "try again" key goes (kit.js): no ring */
+.kit-status:focus { outline: none; }
+/* its words hold together in places (no-break spaces, kit.js): a big zoom breaks them where it
+   must rather than push the page sideways */
+.kit-status { overflow-wrap: break-word; }
+/* the key between the line and the feed's sentence: 3 ap above and below it, as p + p */
+.kit-lines > .kit-retry { margin-top: calc(3 * var(--px)); margin-bottom: calc(3 * var(--px)); }
+
+/* use it: three numbered steps, each a sentence and its code */
+.kit-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: kit-step;
+  display: flex;
+  flex-direction: column;
+  gap: calc(7 * var(--px));
+}
+.kit-steps > li { counter-increment: kit-step; }
+/* as written (no JavaScript, or no folder): the number beside the sentence and the code */
+.kit-steps:not(.is-built) > li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: calc(2 * var(--px)) calc(4 * var(--px));
+  align-items: start;
+}
+.kit-steps:not(.is-built) > li::before {
+  content: counter(kit-step);
+  grid-row: 1 / span 2;
+  min-width: calc(6 * var(--px));
+  font: var(--t2) / var(--lh2) var(--jersey);
+  color: var(--ink-deep);
+}
+.kit-steps:not(.is-built) > li > * { grid-column: 2; }
+/* in the folder each step is one code box: the number, the sentence (the box's label) and the
+   copy key on one row, the code under them as wide as the panel */
+.kit-steps.is-built .code-head { flex-wrap: nowrap; }
+.kit-steps.is-built .code-head::before {
+  content: counter(kit-step);
+  flex: none;
+  min-width: calc(6 * var(--px));
+  font: var(--t2) / var(--cap2) var(--jersey);
+  color: var(--ink-deep);
+}
+.kit-steps.is-built .code-label { flex: 1 1 0; text-wrap: balance; }   /* two even lines, no lone word */
+/* the code fits a 360px phone whole (kit.html), all but the script's address: it breaks after
+   a slash (kit.js), and a part longer than the line where it must (the kit's pre) */
+
+/* fields: each name on the first line of its value; a colour's swatch in front of its code. The
+   names take at most 60 % of the list and the values keep room for their widest word as it is
+   drawn (--kit-word, kit.js: "Butterscotch" in its own type), at least 6.25em: on a small phone
+   a long name breaks after its dot ("weather." / "observed", kit.js) before a value has to break
+   inside a word. A word wider than 60 % of the list puts each value under its name (kit.js), and
+   in a narrow folder (a small phone held sideways, a big zoom) both wrap rather than push the
+   page sideways */
+.kit-fields {
+  grid-template-columns: fit-content(60%) minmax(min(60%, max(6.25em, var(--kit-word, 0px))), 1fr);
+  align-items: first baseline;
+}
+.kit-fields > dt > code { overflow-wrap: anywhere; }
+.kit-fields > dd { min-width: 0; overflow-wrap: anywhere; }
+/* a narrow folder (kit.js: the list under 12em wide): each value under its name, as the kit's
+   .pairs-box lays a list out under 440px */
+.kit-fields.is-stacked { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+.kit-fields.is-stacked > dt:not(:first-child) { margin-top: calc(4 * var(--px)); }
+.kit-swatch {
+  flex: none;
+  width: calc(7 * var(--px));
+  height: calc(7 * var(--px));
+  border: var(--px) solid var(--ink-deep);
+  align-self: center;
+}
+.kit-fields-note { margin-bottom: calc(4 * var(--px)); }
+
+/* rules: a plain list with a 2 ap tan-dk square in front of each (as the about page's sources) */
+.kit-rules {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(3 * var(--px));
+}
+.kit-rules > li {
+  display: grid;
+  grid-template-columns: calc(2 * var(--px)) minmax(0, 1fr);
+  align-items: start;
+  gap: calc(4 * var(--px));
+}
+.kit-rules > li::before {
+  content: "";
+  width: calc(2 * var(--px));
+  height: calc(2 * var(--px));
+  margin-top: round(down, var(--body-lh) / 2 - var(--px), var(--px));   /* the middle of the first line */
+  background: var(--tan-dk);
+}
+
+/* words that would break at their hyphen go to the next line whole: a link ("open-" /
+   "meteo.com") and the script's file name in the code ("window-" / "sky.js", kit.js) */
+.kit-nowrap { white-space: nowrap; }

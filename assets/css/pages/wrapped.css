@@ -1,0 +1,85 @@
+/* windowsill · pages/wrapped.css (wrapped.html): Window Wrapped's own layout. Kit tokens and whole
+   art pixels only; every look comes from the kit (tray frame, panel, toggle group, pager bar,
+   buttons) and the cards are canvas pictures drawn with canvas.js (pages/wrapped-cards.js). */
+
+/* the card in the kit's tray frame (trayFrame: a cream frame round a tan tray, as wide as the
+   card), then a cream panel with its arrows and pips, the period switch and save / share, one
+   under another (phone) */
+.wrapped-frame { align-self: center; }
+/* a screen too narrow for the tray's own sides (the frame is 153 ap wide with the page's gutters
+   161 ap: a 320px phone) takes them in a whole art pixel at a time instead of scrolling sideways */
+@media (max-width: 699px) {
+  .wrapped-frame > .tray {
+    padding-inline: clamp(0px, round(down, (100vw - 2 * var(--gutter) - 143 * var(--px)) / 2, var(--px)), calc(5 * var(--px)));
+  }
+}
+/* centred on a whole art pixel: centred plainly in a 375px column the card stood half a device
+   pixel off and painted blurred, so the frame (already position: relative) moves left by what
+   lies past the last whole art pixel. The column is the screen less its gutters (under 900px,
+   where the card is not beside the panel) and the frame the card's 135 ap, its own 4 ap each
+   side and the tray's sides (whole art pixels). In vw, not %: WebKit (Safari) takes a round() of
+   a percentage as 0 and the frame stood against the left edge. The nudge is under 1 ap, so a
+   desktop window whose scrollbar takes room is never put more than that off centre. Less
+   0.001px: WebKit's 100vw comes out a hair short and the frame then stood 1/64px right */
+@supports (left: round(down, 1px, 1px)) {
+  .wrapped-frame {
+    left: calc(round(down, (100vw - 2 * var(--gutter) - 143 * var(--px)) / 2, var(--px)) - (100vw - 2 * var(--gutter) - 143 * var(--px)) / 2 - 0.001px);
+  }
+}
+.wrapped-stage {
+  display: flex;
+  justify-content: center;
+  touch-action: pan-y;        /* a sideways swipe steps the cards; up and down still scroll */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+.wrapped-card { display: block; flex: none; }
+.wrapped-card[hidden] { display: none; }
+.wrapped-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(4 * var(--px));
+}
+.wrapped-periods { display: flex; justify-content: center; }
+/* the period switch may take the panel's padding too: on a narrow phone with a wide fallback
+   face its keys give way (the kit's .toggles max-width) instead of the page scrolling sideways */
+.wrapped-controls > .wrapped-periods {
+  align-self: stretch;
+  min-width: 0;
+  margin-inline: calc(-6 * var(--px));
+}
+.wrapped-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(3 * var(--px)) calc(4 * var(--px));
+}
+/* the story's pips between the arrows (seen, this one, still to come) */
+.wrapped-pips { display: flex; }
+
+/* from 900px the framed card stands on the left (it is 240 ap tall: the screen's height), the
+   title and the controls panel beside it; a phone on its side too (the kit's short landscape
+   rule). The panel stays in view beside the card while the card scrolls. */
+@media (min-width: 900px), (orientation: landscape) and (max-height: 540px) and (min-width: 560px) {
+  .page.has-deck {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    gap: 0 calc(12 * var(--px));
+    align-items: start;
+  }
+  .page.has-deck > * { grid-column: 2; }
+  .page.has-deck > .wrapped-frame { grid-column: 1; grid-row: 1 / 4; align-self: start; left: 0; }
+  .page.has-deck > .title-row { grid-row: 1; }
+  .page.has-deck > .wrapped-controls {
+    grid-row: 2 / 4;
+    align-self: start;
+    position: -webkit-sticky;
+    position: sticky;
+    top: var(--gap);
+    margin-top: var(--gap);
+  }
+}

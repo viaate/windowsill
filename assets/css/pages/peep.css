@@ -1,0 +1,83 @@
+/* ==========================================================================
+   pixel peep (peep.html): the little that the kit's parts don't do by themselves.
+   Kit tokens and art pixels (--px) only: no new colours, fonts, sizes or shapes.
+   ========================================================================== */
+
+/* the game: one column on phones (the frame, the result, the tray); from 900px the frame on
+   the left, the result and the tray on the right */
+.peep { display: flex; flex-direction: column; gap: var(--gap); }
+
+/* the streak beside the title (the kit's title row wraps): when it has to go under "pixel peep"
+   (a streak of 200 or more on a 360px phone, any streak on a 320px one), 2 ap more air, so the
+   title's descenders never touch it. Beside the title it changes nothing: the HUD is shorter
+   than the title's line, and the row lines its items up at the bottom */
+.title-row > .peep-streak { margin-top: calc(2 * var(--px)); }
+
+/* the photo frame: a 144 ap square (every step's cells are whole art pixels: 6, 9, 16, 24 and
+   48 across, then 144) in the kit's frame, the nameplate half over its bottom edge. 288px on a
+   phone, so it fits a 320px screen. */
+.peep-frame { width: calc(152 * var(--px)); max-width: 100%; align-self: center; }
+.peep-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--tan);
+}
+.peep-stage > canvas { display: block; width: calc(144 * var(--px)); height: calc(144 * var(--px)); }
+/* the wait (and a picture that did not load): the sleeping bird over its line, both in the
+   middle of the square */
+.peep-frame .frame-empty > .empty { flex-direction: column; text-align: center; }
+.peep-frame .frame-empty .empty-text { flex: none; align-items: center; }
+/* the result's photo when no picture loads: the silhouette fills the square (the kit's
+   fallback box keeps a 4:3 shape of its own) */
+.peep-stage .photo-fallback { aspect-ratio: auto; }
+/* the step on the picture's top corner: the kit's small HUD on its plate, where a photo's
+   "pixel" switch sits (the switch only comes with the result, the step only with the game),
+   clear of the plaque that hangs over the bottom edge */
+.peep-step {
+  position: absolute;
+  top: calc(2 * var(--px));
+  right: calc(2 * var(--px));
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* the tray: 4 names a row, 2 rows (fewer a row only when the text is made very big: a cell
+   never gets under the kit's 66 font pixels) */
+.peep-tray .slot-grid {
+  grid-template-columns: repeat(auto-fill, minmax(max(var(--slot), calc(66 * var(--fp1)), 22%), 1fr));
+}
+/* the bird's luggage tag ("spotted", "this one") is wider than its slot on a phone: centred, its
+   string would meet the slot's rounded corner and hang from nothing. 2 ap to the right, it hangs
+   from the slot's flat bottom edge (from 700px the tag is no wider than the slot) */
+@media (max-width: 699px) {
+  .peep-tray .slot-cell > .tag.is-hang { left: calc(2 * var(--px)); }
+}
+
+/* the result: its title takes the focus when a game ends (a heading, not a control: no ring) */
+.peep-result > h2:focus-visible { outline: none; }
+.peep-result > .peep-share { margin-top: calc(4 * var(--px)); }
+/* "open entry" and the wait for the next bird, on one row while they fit */
+.peep-next-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 calc(4 * var(--px));
+  margin-top: calc(2 * var(--px));
+}
+.peep-next-row > .peep-next { margin: 0; }
+
+/* side by side from 900px, and on a phone held sideways (the kit's sideways rule: landscape, at
+   most 540px tall, from 560px wide), where the frame is taller than the screen: the names then
+   sit beside the picture instead of a scroll away. The frame stays 152 ap (the mosaic needs
+   whole art pixels); the tray takes the rest */
+@media (min-width: 900px), (orientation: landscape) and (max-height: 540px) and (min-width: 560px) {
+  .peep {
+    display: grid;
+    grid-template-columns: calc(152 * var(--px)) minmax(0, 1fr);
+    align-items: start;
+  }
+  .peep-frame { grid-row: 1 / span 2; align-self: start; }
+}

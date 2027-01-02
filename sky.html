@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>sky clock · windowsill</title>
+  <meta name="description" content="the colour of the sky at the window, every minute">
+  <meta name="theme-color" content="#F6E6CF">
+  <meta name="color-scheme" content="only light">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Pixelify+Sans:wght@400..700&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/pages/sky.css">
+  <link rel="modulepreload" href="assets/js/core.js">
+  <link rel="modulepreload" href="assets/js/ui.js">
+  <link rel="modulepreload" href="assets/img/px/sprites.js">
+  <link rel="modulepreload" href="assets/js/pages/sky-days.js">
+</head>
+<body data-page="sky">
+  <header data-chrome></header>
+
+  <main id="main" class="page">
+    <div class="title-row">
+      <h1 class="floating-title">sky clock</h1>
+    </div>
+    <noscript><section class="panel"><p>this page needs javascript.</p></section></noscript>
+    <section class="panel" id="did-not-load" hidden>
+      <div class="empty">
+        <img class="spr" src="assets/img/px/sleepy-bird.png" alt="" aria-hidden="true" width="32" height="28" style="--w: 32; --h: 28" loading="lazy" draggable="false" onerror="this.style.opacity = 0">
+        <div class="empty-text">
+          <p>this page did not load. try again soon.</p>
+          <a class="btn btn-secondary" href=""><span class="lbl">try again</span></a>
+        </div>
+      </div>
+    </section>
+    <!-- pages/sky.js adds the clock and its tray after the title row -->
+  </main>
+
+  <footer data-chrome></footer>
+
+  <script>
+    /* the page's scripts failed (one did not arrive, this browser cannot read them, or one
+       stopped while it ran): the "did not load" panel instead of a bare title. mountChrome()
+       removes the panel once the scripts have run. Safari says nothing when a script stops
+       while it runs, so the panel also shows if they still have not run 5 s after load (load
+       waits for the scripts to arrive). */
+    function wsDidNotLoad() {
+      var p = document.getElementById('did-not-load');
+      if (p) p.hidden = false;
+    }
+    addEventListener('error', wsDidNotLoad);
+    addEventListener('load', function () { setTimeout(wsDidNotLoad, 5000); });
+  </script>
+  <script nomodule>wsDidNotLoad();</script>
+  <script type="module" src="assets/js/pages/sky.js" onerror="wsDidNotLoad()"></script>
+</body>
+</html>
